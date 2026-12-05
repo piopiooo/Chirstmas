@@ -2,7 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildOrnamentGroup, createOrnamentAssets, createPlacementMarker } from '../three/ornaments';
+import {
+  ORNAMENT_BASE_SCALE,
+  ORNAMENT_HOVER_SCALE,
+  TREE_SCALE,
+  buildOrnamentGroup,
+  createOrnamentAssets,
+  createPlacementMarker,
+  snapToOuterBranchSurface,
+} from '../three/ornaments';
 import { createSnowSystem } from '../three/snowSystem';
 import { createProceduralTextures } from '../three/textures';
 import { buildChristmasScene } from '../three/treeBuilder';
@@ -177,12 +185,15 @@ export function TreeCanvas({
       transitionRef.current.target.set(cfg.target[0], cfg.target[1], cfg.target[2]);
       transitionRef.current.active = true;
     } else if (cameraFocus.point) {
-      const p = cameraFocus.point;
-      const radialLen = Math.hypot(p.x, p.z);
-      const nx = radialLen > 0.05 ? p.x / radialLen : 0;
-      const nz = radialLen > 0.05 ? p.z / radialLen : 1;
-      transitionRef.current.camPos.set(p.x + nx * 2.9, Math.max(1.2, p.y + 0.5), p.z + nz * 2.9);
-      transitionRef.current.target.set(p.x * 0.65, p.y, p.z * 0.65);
+      const snapped = snapToOuterBranchSurface(cameraFocus.point.x, cameraFocus.point.y, cameraFocus.point.z);
+      const wx = snapped.x * TREE_SCALE;
+      const wy = snapped.y * TREE_SCALE;
+      const wz = snapped.z * TREE_SCALE;
+      const radialLen = Math.hypot(wx, wz);
+      const nx = radialLen > 0.05 ? wx / radialLen : 0;
+      const nz = radialLen > 0.05 ? wz / radialLen : 1;
+      transitionRef.current.camPos.set(wx + nx * 3.4, Math.max(1.4, wy + 0.65), wz + nz * 3.4);
+      transitionRef.current.target.set(wx * 0.72, wy, wz * 0.72);
       transitionRef.current.active = true;
     }
   }, [cameraFocus]);
@@ -316,7 +327,7 @@ export function TreeCanvas({
       builtScene.interactiveHouses.map((h) => [h.info.id, h]),
     );
     const snowSystem = createSnowSystem(scene, textures);
-    const ornamentAssets = createOrnamentAssets();
+    const ornamentAssets = createOrnamentAssets(textures.glowSpriteMap);
     const marker = createPlacementMarker();
     builtScene.treeGroup.add(marker);
 
@@ -417,7 +428,6 @@ export function TreeCanvas({
     const raycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2();
     const _localPt = new THREE.Vector3();
-    const _normal = new THREE.Vector3();
 
     function setPointerFromEvent(e: PointerEvent): void {
       const rect = renderer.domElement.getBoundingClientRect();
@@ -487,13 +497,9 @@ export function TreeCanvas({
       if (branchHits.length > 0 && branchHits[0].point.y >= 0.75) {
         _localPt.copy(branchHits[0].point);
         builtScene.treeGroup.worldToLocal(_localPt);
-        _localPt.x *= 1.035;
-        _localPt.z *= 1.035;
-        marker.position.copy(_localPt);
-        if (branchHits[0].face) {
-          _normal.copy(branchHits[0].face.normal).transformDirection(branchHits[0].object.matrixWorld);
-          marker.lookAt(branchHits[0].point.clone().add(_normal));
-        }
+        const snapped = snapToOuterBranchSurface(_localPt.x, _localPt.y, _localPt.z);
+        marker.position.set(snapped.x, snapped.y, snapped.z);
+        marker.lookAt(snapped.x * 2 * TREE_SCALE, snapped.y * TREE_SCALE, snapped.z * 2 * TREE_SCALE);
         marker.visible = true;
         setCursorStyle('crosshair');
       } else {
@@ -557,12 +563,11 @@ export function TreeCanvas({
       if (branchHits.length > 0 && branchHits[0].point.y >= 0.75) {
         _localPt.copy(branchHits[0].point);
         builtScene.treeGroup.worldToLocal(_localPt);
-        _localPt.x *= 1.04;
-        _localPt.z *= 1.04;
+        const snapped = snapToOuterBranchSurface(_localPt.x, _localPt.y, _localPt.z);
         onPickRef.current({
-          x: Number(_localPt.x.toFixed(3)),
-          y: Number(_localPt.y.toFixed(3)),
-          z: Number(_localPt.z.toFixed(3)),
+          x: Number(snapped.x.toFixed(3)),
+          y: Number(snapped.y.toFixed(3)),
+          z: Number(snapped.z.toFixed(3)),
         });
         return;
       }
@@ -867,13 +872,22 @@ export function TreeCanvas({
       for (let i = 0; i < ornamentMeshes.length; i++) {
         const grp = ornamentMeshes[i];
         const isHovered = hoveredWishIndex === grp.userData.wishIndex;
-        const targetScale = isHovered ? 1.24 : 1.0;
+        const targetScale = isHovered ? ORNAMENT_HOVER_SCALE : ORNAMENT_BASE_SCALE;
         const s = THREE.MathUtils.damp(grp.scale.x, targetScale, 12, delta);
         grp.scale.setScalar(s);
 
+        const halo = grp.userData.haloSprite as THREE.Sprite | undefined;
+        if (halo) {
+          const baseHalo = isHovered ? 1.15 : 0.84;
+          const pulse = !prefersReducedMotion
+            ? 0.14 * Math.sin(elapsed * 2.8 + ((grp.userData.phase as number) || 0))
+            : 0;
+          halo.scale.set(baseHalo + pulse, baseHalo + pulse, 1);
+        }
+
         if (!prefersReducedMotion) {
           const phase = (grp.userData.phase as number) || 0;
-          grp.rotation.z = Math.sin(elapsed * 1.4 + phase) * 0.045;
+          grp.rotation.z = Math.sin(elapsed * 1.4 + phase) * 0.055;
         }
       }
 

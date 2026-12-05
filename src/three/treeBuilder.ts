@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { LightMode, SceneThemeId } from '../types/tree';
 import { createChristmasCharacters } from './characters';
+import { TREE_SCALE } from './ornaments';
 import { groundHeightAt } from './terrain';
 import type { ProceduralTexturePack } from './textures';
 import type { InteractiveHouseTarget } from './villageHouses';
@@ -359,7 +360,7 @@ export function buildChristmasScene(
 
   // --- Main Tree Group (Grand Hero Centerpiece ~7.5m tall) ---
   const treeGroup = new THREE.Group();
-  treeGroup.scale.setScalar(1.38);
+  treeGroup.scale.setScalar(TREE_SCALE);
   scene.add(treeGroup);
 
   // Embroidered crimson velvet tree skirt
@@ -531,6 +532,7 @@ export function buildChristmasScene(
   frostInst.instanceMatrix.needsUpdate = true;
   frostInst.computeBoundingSphere();
   treeGroup.add(boughsInst, frostInst);
+  branchTargets.push(boughsInst);
 
   // --- Sculpted Beveled Star Topper ---
   const starTopper = new THREE.Group();
