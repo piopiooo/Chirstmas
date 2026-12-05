@@ -39,11 +39,10 @@ import type {
   VillageHouseInfo,
   WishOrnament,
 } from './types/tree';
+import { addWish, deleteWish, publishTree, subscribeTree, updateTree } from './treeApi';
 
 const LOCAL_TREE_KEY = 'cay-thong-v4-local';
 const LEGACY_KEY = 'cay-thong-v3';
-const OWNER_TOKENS_KEY = 'cay-thong-owner-tokens';
-const AUTHOR_TOKENS_KEY = 'cay-thong-author-tokens';
 const LOCAL_VISITED_KEY = 'cay-thong-visited-houses';
 
 function loadVisitedHouses(): string[] {
@@ -54,39 +53,6 @@ function loadVisitedHouses(): string[] {
     return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
   } catch {
     return [];
-  }
-}
-
-function readJsonMap(key: string): Record<string, string> {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw) as Record<string, string>;
-    return parsed && typeof parsed === 'object' ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
-function readAuthorTokens(): string[] {
-  try {
-    const raw = localStorage.getItem(AUTHOR_TOKENS_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as unknown;
-    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveAuthorToken(token: string): void {
-  if (!token) return;
-  const existing = new Set(readAuthorTokens());
-  existing.add(token);
-  try {
-    localStorage.setItem(AUTHOR_TOKENS_KEY, JSON.stringify(Array.from(existing).slice(-50)));
-  } catch {
-    // Ignore storage quota issues
   }
 }
 
@@ -227,17 +193,6 @@ export default function App() {
 
   const canReadWishes = peekOpen || isOwner || isChristmasDayOrLater();
 
-  const buildHeaders = useCallback((treeId: string | null) => {
-    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-    if (treeId) {
-      const owners = readJsonMap(OWNER_TOKENS_KEY);
-      if (owners[treeId]) headers['x-owner-token'] = owners[treeId];
-    }
-    const authors = readAuthorTokens();
-    if (authors.length > 0) headers['x-author-tokens'] = authors.join(',');
-    return headers;
-  }, []);
-
   const applySharedTree = useCallback((tree: SharedTreePublic) => {
     setTreeTitle(tree.title);
     setLightMode(tree.lightMode);
@@ -256,45 +211,30 @@ export default function App() {
       return;
     }
 
-    let cancelled = false;
-    const fetchTree = async () => {
-      try {
-        const res = await fetch(`/api/trees/${encodeURIComponent(sharedTreeId)}`, {
-          headers: buildHeaders(sharedTreeId),
-        });
-        if (!res.ok) throw new Error('not-found');
-        const data = (await res.json()) as { tree: SharedTreePublic };
-        if (!cancelled) {
-          applySharedTree(data.tree);
-          setLoadingTree(false);
-        }
-      } catch {
-        if (!cancelled) {
-          setLoadingTree(false);
-          setSharedTreeId(null);
-          const url = new URL(window.location.href);
-          url.searchParams.delete('tree');
-          window.history.replaceState({}, '', url.toString());
-          const local = loadLocalWishes();
-          setTreeTitle(local.title);
-          setLightMode(local.lightMode);
-          setWishes(local.wishes);
-          setIsOwner(true);
-          showToast('Liên kết cây thông không tồn tại, đã chuyển về cây của bạn.');
-        }
-      }
-    };
+    // Nghe Firestore theo thời gian thực: có thiệp mới là cây tự cập nhật
+    const unsubscribe = subscribeTree(
+      sharedTreeId,
+      (tree) => {
+        applySharedTree(tree);
+        setLoadingTree(false);
+      },
+      () => {
+        setLoadingTree(false);
+        setSharedTreeId(null);
+        const url = new URL(window.location.href);
+        url.searchParams.delete('tree');
+        window.history.replaceState({}, '', url.toString());
+        const local = loadLocalWishes();
+        setTreeTitle(local.title);
+        setLightMode(local.lightMode);
+        setWishes(local.wishes);
+        setIsOwner(true);
+        showToast('Liên kết cây thông không tồn tại, đã chuyển về cây của bạn.');
+      },
+    );
 
-    void fetchTree();
-    const interval = window.setInterval(() => {
-      void fetchTree();
-    }, 10000);
-
-    return () => {
-      cancelled = true;
-      window.clearInterval(interval);
-    };
-  }, [sharedTreeId, applySharedTree, buildHeaders, showToast]);
+    return unsubscribe;
+  }, [sharedTreeId, applySharedTree, showToast]);
 
   useEffect(() => {
     if (sharedTreeId) return;
@@ -391,11 +331,7 @@ export default function App() {
     showToast(`Ánh đèn: ${next.label}`);
     if (sharedTreeId && isOwner) {
       try {
-        await fetch(`/api/trees/${encodeURIComponent(sharedTreeId)}`, {
-          method: 'PATCH',
-          headers: buildHeaders(sharedTreeId),
-          body: JSON.stringify({ lightMode: next.id }),
-        });
+        await updateTree(sharedTreeId, { lightMode: next.id });
       } catch {
         // Ignore network error
       }
@@ -422,22 +358,14 @@ export default function App() {
 
     if (sharedTreeId) {
       try {
-        const res = await fetch(`/api/trees/${encodeURIComponent(sharedTreeId)}/wishes`, {
-          method: 'POST',
-          headers: buildHeaders(sharedTreeId),
-          body: JSON.stringify({
-            x: pendingPoint.x,
-            y: pendingPoint.y,
-            z: pendingPoint.z,
-            k: selectedKind,
-            name,
-            msg,
-          }),
+        await addWish(sharedTreeId, {
+          x: pendingPoint.x,
+          y: pendingPoint.y,
+          z: pendingPoint.z,
+          k: selectedKind,
+          name,
+          msg,
         });
-        if (!res.ok) throw new Error('failed');
-        const data = (await res.json()) as { authorToken?: string; tree: SharedTreePublic };
-        if (data.authorToken) saveAuthorToken(data.authorToken);
-        applySharedTree(data.tree);
         setPendingPoint(null);
         getSynth().playSparkleChime();
         showToast('Đã treo lời chúc lên cây thông!');
@@ -470,16 +398,7 @@ export default function App() {
   const handleDeleteWish = async (wish: WishOrnament) => {
     if (sharedTreeId) {
       try {
-        const res = await fetch(
-          `/api/trees/${encodeURIComponent(sharedTreeId)}/wishes/${encodeURIComponent(wish.id)}`,
-          {
-            method: 'DELETE',
-            headers: buildHeaders(sharedTreeId),
-          },
-        );
-        if (!res.ok) throw new Error('forbidden');
-        const data = (await res.json()) as { tree: SharedTreePublic };
-        applySharedTree(data.tree);
+        await deleteWish(sharedTreeId, wish.id);
         setActiveWish(null);
         showToast('Đã gỡ đồ trang trí khỏi cây.');
       } catch {
@@ -496,27 +415,14 @@ export default function App() {
   const handlePublishTree = async (title: string) => {
     setPublishingTree(true);
     try {
-      const res = await fetch('/api/trees', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title,
-          lightMode,
-          wishes,
-        }),
-      });
-      if (!res.ok) throw new Error('publish-failed');
-      const data = (await res.json()) as { tree: SharedTreePublic; ownerToken: string };
-      const owners = readJsonMap(OWNER_TOKENS_KEY);
-      owners[data.tree.id] = data.ownerToken;
-      localStorage.setItem(OWNER_TOKENS_KEY, JSON.stringify(owners));
+      const published = await publishTree(title, lightMode, wishes);
 
       const url = new URL(window.location.href);
-      url.searchParams.set('tree', data.tree.id);
+      url.searchParams.set('tree', published.id);
       window.history.replaceState({}, '', url.toString());
 
-      setSharedTreeId(data.tree.id);
-      applySharedTree(data.tree);
+      setTreeTitle(published.title);
+      setSharedTreeId(published.id);
       showToast('Đã tạo liên kết chia sẻ cho bạn bè!');
     } catch {
       showToast('Không tạo được liên kết chia sẻ lúc này.');
@@ -529,16 +435,8 @@ export default function App() {
     setTreeTitle(nextTitle);
     if (!sharedTreeId || !isOwner) return;
     try {
-      const res = await fetch(`/api/trees/${encodeURIComponent(sharedTreeId)}`, {
-        method: 'PATCH',
-        headers: buildHeaders(sharedTreeId),
-        body: JSON.stringify({ title: nextTitle }),
-      });
-      if (res.ok) {
-        const data = (await res.json()) as { tree: SharedTreePublic };
-        applySharedTree(data.tree);
-        showToast('Đã cập nhật tên cây thông.');
-      }
+      await updateTree(sharedTreeId, { title: nextTitle });
+      showToast('Đã cập nhật tên cây thông.');
     } catch {
       showToast('Không lưu được tên mới.');
     }
