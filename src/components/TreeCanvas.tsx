@@ -29,6 +29,7 @@ interface TreeCanvasProps {
   sceneTheme: SceneThemeId;
   snowEnabled: boolean;
   autoRotate: boolean;
+  autoRotateSpeed?: number;
   selectedKind: number;
   isModalOpen: boolean;
   cameraFocus: CameraFocusRequest | null;
@@ -77,6 +78,7 @@ export function TreeCanvas({
   sceneTheme,
   snowEnabled,
   autoRotate,
+  autoRotateSpeed = 0.65,
   selectedKind,
   isModalOpen,
   cameraFocus,
@@ -96,6 +98,7 @@ export function TreeCanvas({
   const lightModeRef = useRef(lightMode);
   const snowRef = useRef(snowEnabled);
   const autoRotateRef = useRef(autoRotate);
+  const autoRotateSpeedRef = useRef(autoRotateSpeed);
   const modalOpenRef = useRef(isModalOpen);
   const selectedKindRef = useRef(selectedKind);
   const onPickRef = useRef(onPickBranchPoint);
@@ -108,6 +111,7 @@ export function TreeCanvas({
   lightModeRef.current = lightMode;
   snowRef.current = snowEnabled;
   autoRotateRef.current = autoRotate;
+  autoRotateSpeedRef.current = autoRotateSpeed;
   modalOpenRef.current = isModalOpen;
   selectedKindRef.current = selectedKind;
   onPickRef.current = onPickBranchPoint;
@@ -849,10 +853,11 @@ export function TreeCanvas({
         delta,
       );
 
+      controls.autoRotateSpeed = autoRotateSpeedRef.current;
       controls.autoRotate =
-        !isSoftwareGl &&
         !prefersReducedMotion &&
         autoRotateRef.current &&
+        !transitionRef.current.active &&
         !modalOpenRef.current &&
         keysPressed.size === 0;
       controls.update();

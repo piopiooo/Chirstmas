@@ -12,6 +12,7 @@ import {
   Music,
   Play,
   Pause,
+  RotateCcw,
   RotateCw,
   Share2,
   Snowflake,
@@ -29,8 +30,10 @@ import {
   VillageWishModal,
   WishesListModal,
 } from './components/WishModals';
-import { CAROLS, LIGHT_MODES, ORNAMENT_CATALOG, SCENE_THEMES } from './types/tree';
+import { AUTO_ROTATE_MODES, CAROLS, LIGHT_MODES, ORNAMENT_CATALOG, SCENE_THEMES } from './types/tree';
 import type {
+  AutoRotateDirection,
+  AutoRotateMode,
   CameraPreset,
   CarolId,
   LightMode,
@@ -131,9 +134,12 @@ export default function App() {
 
   const [selectedKind, setSelectedKind] = useState<number>(0);
   const [snowEnabled, setSnowEnabled] = useState<boolean>(true);
-  const [autoRotate, setAutoRotate] = useState<boolean>(false);
+  const [rotateMode, setRotateMode] = useState<AutoRotateMode>('off');
+  const [rotateDirection, setRotateDirection] = useState<AutoRotateDirection>('cw');
+  const [rotateMenuOpen, setRotateMenuOpen] = useState<boolean>(false);
   const [musicOn, setMusicOn] = useState<boolean>(false);
   const [carolId, setCarolId] = useState<CarolId>('jingle');
+  const [musicMenuOpen, setMusicMenuOpen] = useState<boolean>(false);
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(false);
 
   const [pendingPoint, setPendingPoint] = useState<BranchPoint | null>(null);
@@ -154,6 +160,7 @@ export default function App() {
   const synthRef = useRef<MusicBoxSynth | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const transitionTimerRef = useRef<number | null>(null);
+  const rotateControlRef = useRef<HTMLDivElement | null>(null);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -300,6 +307,25 @@ export default function App() {
   }, [isAnyModalOpen, nearbyHouse, handleOpenHouse]);
 
   useEffect(() => {
+    if (!rotateMenuOpen && !musicMenuOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (rotateControlRef.current && !rotateControlRef.current.contains(e.target as Node)) {
+        setRotateMenuOpen(false);
+        setMusicMenuOpen(false);
+      }
+    };
+    window.addEventListener('pointerdown', onPointerDown);
+    return () => window.removeEventListener('pointerdown', onPointerDown);
+  }, [rotateMenuOpen, musicMenuOpen]);
+
+  useEffect(() => {
+    if (isAnyModalOpen || dockCollapsed) {
+      setRotateMenuOpen(false);
+      setMusicMenuOpen(false);
+    }
+  }, [isAnyModalOpen, dockCollapsed]);
+
+  useEffect(() => {
     return () => {
       synthRef.current?.dispose();
       if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
@@ -324,14 +350,19 @@ export default function App() {
     }
   };
 
+  const selectCarol = (id: CarolId) => {
+    setCarolId(id);
+    const synth = getSynth();
+    if (musicOn) synth.setCarol(id);
+    else if (synth.start(id)) setMusicOn(true);
+    const label = CAROLS.find((c) => c.id === id)?.label || id;
+    showToast(`Đang phát: ${label}`);
+  };
+
   const cycleCarol = () => {
     const idx = CAROLS.findIndex((c) => c.id === carolId);
     const next = CAROLS[(idx + 1) % CAROLS.length];
-    setCarolId(next.id);
-    const synth = getSynth();
-    if (musicOn) synth.setCarol(next.id);
-    else if (synth.start(next.id)) setMusicOn(true);
-    showToast(`Đang phát: ${next.label}`);
+    selectCarol(next.id);
   };
 
   const cycleLightMode = async () => {
@@ -517,6 +548,9 @@ export default function App() {
 
   const currentLightLabel = LIGHT_MODES.find((m) => m.id === lightMode)?.label || 'Vàng ấm';
   const currentSceneMeta = SCENE_THEMES.find((s) => s.id === sceneTheme) || SCENE_THEMES[0];
+  const currentRotateMeta = AUTO_ROTATE_MODES.find((m) => m.id === rotateMode) || AUTO_ROTATE_MODES[0];
+  const autoRotate = rotateMode !== 'off';
+  const autoRotateSpeed = currentRotateMeta.speed * (rotateDirection === 'ccw' ? -1 : 1);
 
   return (
     <div
@@ -549,6 +583,7 @@ export default function App() {
         sceneTheme={sceneTheme}
         snowEnabled={snowEnabled}
         autoRotate={autoRotate}
+        autoRotateSpeed={autoRotateSpeed}
         selectedKind={selectedKind}
         isModalOpen={isAnyModalOpen}
         cameraFocus={cameraFocus}
@@ -679,7 +714,7 @@ export default function App() {
       )}
 
       {/* Doorstep English Greeting Prompt when walking near a Christmas cottage */}
-      {nearbyHouse && !isAnyModalOpen && (
+      {nearbyHouse && !isAnyModalOpen && !rotateMenuOpen && !musicMenuOpen && (
         <div
           className={`fixed left-1/2 -translate-x-1/2 z-20 transition-all duration-200 ${
             dockCollapsed ? 'bottom-11' : 'bottom-20'
@@ -706,10 +741,125 @@ export default function App() {
 
       {/* Ultra-Slim Single-Row Collapsible Control Bar */}
       <div
+        ref={rotateControlRef}
         className={`fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[96vw] transition-transform duration-300 ease-out ${
           dockCollapsed ? 'translate-y-[calc(100%-24px)]' : 'translate-y-0'
         }`}
       >
+        {rotateMenuOpen && !dockCollapsed && !isAnyModalOpen && (
+          <div
+            role="dialog"
+            aria-label="Lựa chọn tự xoay 3D"
+            className="mb-2 ml-auto w-72 rounded-2xl bg-[#13203b] border border-[#ffe27a]/40 p-3 shadow-2xl space-y-2.5"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-[#ffe27a]">Tự xoay 3D</span>
+              <span className="text-[11px] text-[#cbd5e1]">
+                {autoRotate
+                  ? `${currentRotateMeta.label} · ${rotateDirection === 'cw' ? 'Xoay phải' : 'Xoay trái'}`
+                  : 'Đang tắt'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-4 gap-1.5">
+              {AUTO_ROTATE_MODES.map((mode) => {
+                const isActive = rotateMode === mode.id;
+                return (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    onClick={() => {
+                      setRotateMode(mode.id);
+                      showToast(
+                        mode.id === 'off'
+                          ? 'Đã tắt tự xoay 3D'
+                          : `Tự xoay 3D: ${mode.label} (${rotateDirection === 'cw' ? 'Xoay phải' : 'Xoay trái'})`,
+                      );
+                    }}
+                    className={`py-1.5 px-2 rounded-xl text-xs font-medium border transition-colors ${
+                      isActive
+                        ? 'bg-[#ffe27a]/20 border-[#ffe27a]/70 text-[#ffe27a]'
+                        : 'bg-white/8 border-transparent text-[#cbd5e1] hover:bg-white/15 hover:text-white'
+                    }`}
+                  >
+                    {mode.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5 pt-0.5 border-t border-white/10">
+              <button
+                type="button"
+                onClick={() => {
+                  setRotateDirection('ccw');
+                  if (rotateMode === 'off') setRotateMode('slow');
+                  showToast('Tự xoay 3D: Xoay trái');
+                }}
+                className={`py-1.5 px-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-xs font-medium border transition-colors ${
+                  rotateDirection === 'ccw'
+                    ? 'bg-white/15 border-white/30 text-white'
+                    : 'bg-white/6 border-transparent text-[#cbd5e1] hover:bg-white/12 hover:text-white'
+                }`}
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Xoay trái</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setRotateDirection('cw');
+                  if (rotateMode === 'off') setRotateMode('slow');
+                  showToast('Tự xoay 3D: Xoay phải');
+                }}
+                className={`py-1.5 px-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-xs font-medium border transition-colors ${
+                  rotateDirection === 'cw'
+                    ? 'bg-white/15 border-white/30 text-white'
+                    : 'bg-white/6 border-transparent text-[#cbd5e1] hover:bg-white/12 hover:text-white'
+                }`}
+              >
+                <RotateCw className="w-3.5 h-3.5" />
+                <span>Xoay phải</span>
+              </button>
+            </div>
+          </div>
+        )}
+        {musicMenuOpen && !dockCollapsed && !isAnyModalOpen && (
+          <div
+            role="dialog"
+            aria-label="Chọn bài nhạc Giáng sinh"
+            className="mb-2 ml-auto w-64 rounded-2xl bg-[#13203b] border border-[#ffe27a]/40 p-3 shadow-2xl space-y-2"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-[#ffe27a]">Nhạc Giáng sinh</span>
+              <span className="text-[11px] text-[#cbd5e1]">{musicOn ? 'Đang phát' : 'Đang tắt'}</span>
+            </div>
+            <div className="grid grid-cols-1 gap-1.5">
+              {CAROLS.map((carol) => {
+                const isSelected = carolId === carol.id;
+                return (
+                  <button
+                    key={carol.id}
+                    type="button"
+                    onClick={() => {
+                      selectCarol(carol.id);
+                      setMusicMenuOpen(false);
+                    }}
+                    className={`w-full py-1.5 px-2.5 rounded-xl flex items-center justify-between text-xs font-medium border transition-colors ${
+                      isSelected
+                        ? 'bg-[#ffe27a]/20 border-[#ffe27a]/70 text-[#ffe27a]'
+                        : 'bg-white/8 border-transparent text-[#cbd5e1] hover:bg-white/15 hover:text-white'
+                    }`}
+                  >
+                    <span>{carol.label}</span>
+                    {isSelected && musicOn && <span className="text-[10px]">Đang phát</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
         <div className="flex justify-center">
           <button
             type="button"
@@ -820,16 +970,24 @@ export default function App() {
               <span className="hidden lg:inline">{musicOn ? 'Nhạc bật' : 'Nhạc'}</span>
             </button>
 
-            {musicOn && (
-              <button
-                type="button"
-                onClick={cycleCarol}
-                title="Đổi bài nhạc Giáng sinh"
-                className="h-9 px-2 rounded-xl text-[11px] font-medium bg-white/8 hover:bg-white/15 text-[#ffe27a] transition-colors whitespace-nowrap shrink-0"
-              >
-                {CAROLS.find((c) => c.id === carolId)?.label}
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => {
+                setRotateMenuOpen(false);
+                setMusicMenuOpen((prev) => !prev);
+              }}
+              title="Chọn bài nhạc Giáng sinh"
+              aria-expanded={musicMenuOpen}
+              aria-label="Chọn bài nhạc Giáng sinh"
+              className={`h-9 px-2.5 rounded-xl inline-flex items-center gap-1 text-[11px] font-medium border transition-colors whitespace-nowrap shrink-0 ${
+                musicMenuOpen
+                  ? 'bg-[#ffe27a]/20 border-[#ffe27a]/60 text-[#ffe27a]'
+                  : 'bg-white/8 border-transparent text-[#ffe27a] hover:bg-white/15'
+              }`}
+            >
+              <span>{CAROLS.find((c) => c.id === carolId)?.label}</span>
+              <ChevronUp className={`w-3 h-3 transition-transform ${musicMenuOpen ? 'rotate-180' : ''}`} />
+            </button>
 
             <button
               type="button"
@@ -847,16 +1005,25 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setAutoRotate((prev) => !prev)}
-              title={autoRotate ? 'Dừng xoay tự động' : 'Tự động xoay cây'}
-              aria-label="Bật tắt tự xoay"
-              className={`h-9 w-9 rounded-xl inline-flex items-center justify-center border transition-colors shrink-0 ${
+              onClick={() => {
+                setMusicMenuOpen(false);
+                setRotateMenuOpen((prev) => !prev);
+              }}
+              title="Lựa chọn chế độ tự xoay 3D"
+              aria-expanded={rotateMenuOpen}
+              aria-label="Lựa chọn tự xoay 3D"
+              className={`h-9 px-2.5 rounded-xl inline-flex items-center gap-1.5 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
                 autoRotate
-                  ? 'bg-white/15 border-white/25 text-white'
-                  : 'bg-white/8 border-transparent text-[#94a3b8] hover:bg-white/15 hover:text-white'
+                  ? 'bg-[#ffe27a]/20 border-[#ffe27a]/60 text-[#ffe27a]'
+                  : 'bg-white/8 border-transparent text-[#cbd5e1] hover:bg-white/15 hover:text-white'
               }`}
             >
-              <RotateCw className="w-3.5 h-3.5" />
+              {rotateDirection === 'ccw' ? (
+                <RotateCcw className="w-3.5 h-3.5" />
+              ) : (
+                <RotateCw className="w-3.5 h-3.5" />
+              )}
+              <span>Tự xoay 3D{autoRotate ? ` · ${currentRotateMeta.label}` : ''}</span>
             </button>
           </div>
         </div>

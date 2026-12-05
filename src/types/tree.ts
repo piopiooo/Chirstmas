@@ -1,7 +1,16 @@
 export type LightMode = 'warm' | 'festive' | 'twinkle' | 'blink';
-export type CarolId = 'jingle' | 'wish' | 'silent';
+export type CarolId = 'jingle' | 'jingleGiggle' | 'wish' | 'silent';
 export type CameraPreset = 'overview' | 'topper' | 'gifts' | 'park';
 export type SceneThemeId = 'village' | 'northpole' | 'fireworks';
+export type AutoRotateMode = 'off' | 'slow' | 'medium' | 'fast';
+export type AutoRotateDirection = 'cw' | 'ccw';
+
+export const AUTO_ROTATE_MODES: { id: AutoRotateMode; label: string; speed: number }[] = [
+  { id: 'off', label: 'Tắt', speed: 0 },
+  { id: 'slow', label: 'Chậm', speed: 0.45 },
+  { id: 'medium', label: 'Vừa', speed: 1.0 },
+  { id: 'fast', label: 'Nhanh', speed: 2.1 },
+];
 
 export interface SceneThemeMeta {
   id: SceneThemeId;
@@ -111,6 +120,7 @@ export const LIGHT_MODES: { id: LightMode; label: string }[] = [
 
 export const CAROLS: { id: CarolId; label: string }[] = [
   { id: 'jingle', label: 'Jingle Bells' },
+  { id: 'jingleGiggle', label: 'Jingle and Giggle' },
   { id: 'wish', label: 'We Wish You' },
   { id: 'silent', label: 'Silent Night' },
 ];
