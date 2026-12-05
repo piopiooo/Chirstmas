@@ -133,7 +133,6 @@ export default function App() {
   const [autoRotate, setAutoRotate] = useState<boolean>(true);
   const [musicOn, setMusicOn] = useState<boolean>(false);
   const [carolId, setCarolId] = useState<CarolId>('jingle');
-  const [peekOpen, setPeekOpen] = useState<boolean>(false);
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(false);
 
   const [pendingPoint, setPendingPoint] = useState<BranchPoint | null>(null);
@@ -191,7 +190,8 @@ export default function App() {
     triggerSceneSwitch(next);
   }, [sceneTheme, triggerSceneSwitch]);
 
-  const canReadWishes = peekOpen || isOwner || isChristmasDayOrLater();
+  // Chỉ chủ cây mới đọc được nội dung lời chúc
+  const canReadWishes = isOwner;
 
   const applySharedTree = useCallback((tree: SharedTreePublic) => {
     setTreeTitle(tree.title);
@@ -498,7 +498,7 @@ export default function App() {
 
   const daysLeft = getDaysUntilChristmas();
   const countdownText = isChristmasDayOrLater()
-    ? 'Giáng sinh an lành · Mở lời chúc thôi'
+    ? 'Giáng sinh an lành'
     : `Còn ${daysLeft} ngày đến Giáng sinh`;
 
   const shareUrl = useMemo(() => {
@@ -632,15 +632,13 @@ export default function App() {
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={() => setPeekOpen((prev) => !prev)}
-            title={canReadWishes ? 'Ẩn lời chúc' : 'Xem lời chúc'}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-[#14233e]/88 border border-white/15 text-[#fbf3e0] hover:bg-[#1c3054] transition-colors whitespace-nowrap shrink-0"
+          <span
+            title={canReadWishes ? 'Bạn là chủ cây nên đọc được mọi lời chúc' : 'Chỉ chủ cây đọc được lời chúc'}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-[#14233e]/88 border border-white/15 text-[#fbf3e0] whitespace-nowrap shrink-0"
           >
             {canReadWishes ? <Eye className="w-3.5 h-3.5 text-[#ffe27a]" /> : <Lock className="w-3.5 h-3.5 text-[#ffb4b4]" />}
-            <span className="hidden sm:inline">{canReadWishes ? 'Đang mở' : 'Xem chúc'}</span>
-          </button>
+            <span className="hidden sm:inline">{canReadWishes ? 'Chỉ mình bạn đọc' : 'Lời chúc riêng tư'}</span>
+          </span>
 
           <button
             type="button"
@@ -871,7 +869,7 @@ export default function App() {
         canRead={canReadWishes}
         canDelete={Boolean(activeWish && (isOwner || activeWish.canDelete || !sharedTreeId))}
         onClose={() => setActiveWish(null)}
-        onUnlockPreview={() => setPeekOpen(true)}
+        onUnlockPreview={() => {}}
         onDelete={(w) => void handleDeleteWish(w)}
       />
 
