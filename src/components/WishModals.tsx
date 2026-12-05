@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Copy, Crosshair, Eye, Lock, Send, Share2, Trash2, X } from 'lucide-react';
+import { Check, Copy, Crosshair, Lock, Send, Share2, Trash2, X } from 'lucide-react';
 import type { WishOrnament } from '../types/tree';
 import { ORNAMENT_CATALOG } from '../types/tree';
 import { OrnamentIcon } from './OrnamentIcon';
@@ -188,7 +188,7 @@ interface ReadWishModalProps {
   canRead: boolean;
   canDelete: boolean;
   onClose: () => void;
-  onUnlockPreview: () => void;
+  onUnlockPreview?: () => void;
   onDelete: (wish: WishOrnament) => void;
 }
 
@@ -197,7 +197,6 @@ export function ReadWishModal({
   canRead,
   canDelete,
   onClose,
-  onUnlockPreview,
   onDelete,
 }: ReadWishModalProps) {
   if (!wish) return null;
@@ -264,16 +263,8 @@ export function ReadWishModal({
               <div className="flex flex-col items-start gap-3">
                 <div className="flex items-center gap-2 text-sm text-[#8a2330] font-medium">
                   <Lock className="w-4 h-4 shrink-0" />
-                  <span>Lời chúc sẽ được mở vào ngày Giáng sinh 25/12.</span>
+                  <span>Lời chúc này chỉ chủ cây mới đọc được.</span>
                 </div>
-                <button
-                  type="button"
-                  onClick={onUnlockPreview}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f6ebd9] hover:bg-[#ebd9bc] text-[#17332b] transition-colors"
-                >
-                  <Eye className="w-3.5 h-3.5" />
-                  Mở xem trước
-                </button>
               </div>
             )}
           </div>
@@ -387,7 +378,7 @@ export function WishesListModal({
                           <span className="text-xs font-normal text-[#6f877d]">· {meta.shortLabel}</span>
                         </div>
                         <p className="text-xs text-[#4b675d] mt-0.5 line-clamp-2">
-                          {canRead ? w.msg : 'Lời chúc được giữ bí mật đến ngày 25/12'}
+                          {canRead ? w.msg : 'Lời chúc riêng tư, chỉ chủ cây đọc được'}
                         </p>
                       </div>
                     </div>
