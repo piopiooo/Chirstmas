@@ -13,6 +13,7 @@ export interface FairyLightNode {
 
 export interface BuiltChristmasScene {
   treeGroup: THREE.Group;
+  groundMesh: THREE.Mesh;
   ornamentGroup: THREE.Group;
   branchTargets: THREE.Mesh[];
   interactiveHouses: InteractiveHouseTarget[];
@@ -291,10 +292,10 @@ export function buildChristmasScene(
   const postRingGeo = track(new THREE.CylinderGeometry(0.068, 0.068, 0.12, 12));
   const postTopGeo = track(new THREE.SphereGeometry(0.085, 14, 12));
   [
-    [-2.8, 2.7],
-    [2.8, 2.7],
-    [-3.6, 1.1],
-    [3.6, 1.1],
+    [-3.9, 3.8],
+    [3.9, 3.8],
+    [-4.8, 1.6],
+    [4.8, 1.6],
   ].forEach(([px, pz]) => {
     const postGroup = new THREE.Group();
     postGroup.position.set(px, 0, pz);
@@ -331,8 +332,8 @@ export function buildChristmasScene(
     }),
   );
   [
-    [-4.3, 2.6],
-    [4.3, 2.6],
+    [-5.5, 3.7],
+    [5.5, 3.7],
   ].forEach(([lx, lz]) => {
     const lampPost = new THREE.Group();
     lampPost.position.set(lx, 0, lz);
@@ -356,8 +357,9 @@ export function buildChristmasScene(
     scene.add(lampPost);
   });
 
-  // --- Main Tree Group ---
+  // --- Main Tree Group (Grand Hero Centerpiece ~7.5m tall) ---
   const treeGroup = new THREE.Group();
+  treeGroup.scale.setScalar(1.38);
   scene.add(treeGroup);
 
   // Embroidered crimson velvet tree skirt
@@ -710,7 +712,7 @@ export function buildChristmasScene(
 
   // --- BIG HERO SNOWMAN STANDING BESIDE THE TREE ---
   const snowmanGroup = new THREE.Group();
-  snowmanGroup.position.set(2.85, 0.02, 1.55);
+  snowmanGroup.position.set(3.95, 0.02, 2.25);
   snowmanGroup.rotation.y = -0.52;
 
   const smSnowMat = track(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }));
@@ -973,7 +975,7 @@ export function buildChristmasScene(
       scene.background = new THREE.Color(0x253459);
       if (scene.fog instanceof THREE.FogExp2) {
         scene.fog.color.setHex(0x6c5a78);
-        scene.fog.density = 0.012;
+        scene.fog.density = 0.0045;
       }
       moonGroup.visible = true;
     }
@@ -982,6 +984,7 @@ export function buildChristmasScene(
 
   return {
     treeGroup,
+    groundMesh: meadow,
     ornamentGroup,
     branchTargets,
     interactiveHouses: charactersSystem.interactiveHouses,

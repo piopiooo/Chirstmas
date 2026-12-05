@@ -229,26 +229,26 @@ export function createProceduralTextures(maxAnisotropy: number): ProceduralTextu
 
   // 4. Three distinct Christmas Sky Dome Gradients
   const skyMap = makeSkyGradientTexture([
-    [0.0, '#182852'],
-    [0.36, '#27396b'],
-    [0.58, '#554370'],
-    [0.75, '#9b5a68'],
-    [0.9, '#d88b62'],
-    [1.0, '#f0b67f'],
+    [0.0, '#0f1938'],
+    [0.36, '#1a2a54'],
+    [0.62, '#343563'],
+    [0.82, '#5c4168'],
+    [0.94, '#925d69'],
+    [1.0, '#bd7e68'],
   ]);
   const northpoleSkyMap = makeSkyGradientTexture([
-    [0.0, '#781720'],
-    [0.42, '#9e232e'],
-    [0.7, '#ba3844'],
-    [0.9, '#d96b68'],
-    [1.0, '#f0a695'],
+    [0.0, '#70151d'],
+    [0.42, '#96212c'],
+    [0.7, '#b43541'],
+    [0.9, '#d66664'],
+    [1.0, '#ed9f8e'],
   ]);
   const fireworksSkyMap = makeSkyGradientTexture([
-    [0.0, '#131836'],
-    [0.34, '#272652'],
-    [0.62, '#543254'],
-    [0.84, '#8c474a'],
-    [1.0, '#c46d4c'],
+    [0.0, '#0c1029'],
+    [0.38, '#171c45'],
+    [0.68, '#2d2856'],
+    [0.88, '#5a324e'],
+    [1.0, '#8d484d'],
   ]);
 
   // 5. Soft radial snowflake sprite

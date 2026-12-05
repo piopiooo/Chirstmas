@@ -85,16 +85,16 @@ function createSnowLayer(
 export function createSnowSystem(scene: THREE.Scene, textures: ProceduralTexturePack): SnowSystem {
   const group = new THREE.Group();
 
-  // Layer 1: Dense ambient powder snowfall (1450 particles across expanded plaza & street)
+  // Layer 1: Dense ambient powder snowfall across expanded valley & park
   const fineLayer = createSnowLayer(
-    1450,
-    48,
-    48,
-    14.5,
+    1600,
+    76,
+    76,
+    22.0,
     0.72,
     0.95,
     0.15,
-    0.85,
+    0.82,
     0.34,
     0.18,
     textures.snowFlakeMap,
@@ -103,14 +103,14 @@ export function createSnowSystem(scene: THREE.Scene, textures: ProceduralTexture
 
   // Layer 2: Large fluffy 6-point crystal snowflakes drifting closer & slower
   const crystalLayer = createSnowLayer(
-    620,
-    42,
-    42,
-    13.5,
+    680,
+    68,
+    68,
+    20.0,
     0.95,
     1.15,
-    0.32,
-    0.92,
+    0.3,
+    0.88,
     0.55,
     0.26,
     textures.crystalFlakeMap,
@@ -119,14 +119,14 @@ export function createSnowSystem(scene: THREE.Scene, textures: ProceduralTexture
 
   // Layer 3: Gentle wind-swept sparkling frost motes near ground & street
   const shimmerLayer = createSnowLayer(
-    320,
-    28,
-    28,
-    8.5,
+    360,
+    46,
+    46,
+    11.0,
     0.45,
     0.55,
-    0.21,
-    0.65,
+    0.2,
+    0.6,
     0.65,
     0.32,
     textures.snowFlakeMap,

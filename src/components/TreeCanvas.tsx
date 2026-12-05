@@ -47,11 +47,13 @@ interface HoverTip {
   label: string;
 }
 
+import { groundHeightAt } from '../three/terrain';
+
 const CAMERA_PRESETS: Record<CameraPreset, { pos: [number, number, number]; target: [number, number, number] }> = {
-  overview: { pos: [0, 4.3, 13.8], target: [0, 2.2, 0] },
-  topper: { pos: [1.9, 5.5, 3.8], target: [0, 5.05, 0] },
-  gifts: { pos: [-2.2, 1.65, 4.6], target: [0.3, 0.55, 0.4] },
-  park: { pos: [0, 12.2, 29.5], target: [0, 1.8, -2.0] },
+  overview: { pos: [0, 9.2, 25.2], target: [0, 2.5, -3.5] },
+  topper: { pos: [2.6, 7.7, 5.2], target: [0, 7.0, 0] },
+  gifts: { pos: [-3.2, 2.2, 6.4], target: [0.4, 0.75, 0.5] },
+  park: { pos: [0, 16.5, 34.5], target: [0, 2.6, -4.0] },
 };
 
 function detectSoftwareGl(): boolean {
@@ -137,20 +139,22 @@ export function TreeCanvas({
     setVisitedHousesRef.current?.(new Set(visitedHouseIds));
   }, [visitedHouseIds]);
 
+  const walkRequestRef = useRef<{ x: number; z: number } | null>(null);
+
   useEffect(() => {
     setThemeRef.current?.(sceneTheme);
     // Gentle camera swoop when changing scene
     if (sceneTheme === 'northpole') {
-      transitionRef.current.camPos.set(-2.4, 3.25, 11.2);
-      transitionRef.current.target.set(0, 2.3, 0);
+      transitionRef.current.camPos.set(-3.2, 4.2, 14.5);
+      transitionRef.current.target.set(0, 3.0, 0);
       transitionRef.current.active = true;
     } else if (sceneTheme === 'fireworks') {
-      transitionRef.current.camPos.set(-1.4, 5.1, 18.2);
-      transitionRef.current.target.set(0, 2.8, -5.0);
+      transitionRef.current.camPos.set(0, 8.2, 27.5);
+      transitionRef.current.target.set(0, 3.0, -4.5);
       transitionRef.current.active = true;
     } else {
-      transitionRef.current.camPos.set(0, 4.3, 13.8);
-      transitionRef.current.target.set(0, 2.2, 0);
+      transitionRef.current.camPos.set(0, 9.2, 25.2);
+      transitionRef.current.target.set(0, 2.5, -3.5);
       transitionRef.current.active = true;
     }
   }, [sceneTheme]);
@@ -160,8 +164,9 @@ export function TreeCanvas({
     if (cameraFocus.house) {
       const h = cameraFocus.house;
       transitionRef.current.camPos.set(h.camX, h.camY, h.camZ);
-      transitionRef.current.target.set(h.porchX, h.porchY + 0.5, h.porchZ);
+      transitionRef.current.target.set(h.porchX, h.porchY + 0.4, h.porchZ);
       transitionRef.current.active = true;
+      walkRequestRef.current = { x: h.porchX, z: h.porchZ };
     } else if (cameraFocus.preset) {
       const cfg = CAMERA_PRESETS[cameraFocus.preset];
       transitionRef.current.camPos.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
@@ -211,7 +216,7 @@ export function TreeCanvas({
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x28355c);
-    scene.fog = new THREE.FogExp2(0x7c5a6c, 0.012);
+    scene.fog = new THREE.FogExp2(0x7c5a6c, 0.0045);
 
     // Studio Environment Reflections
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -221,15 +226,15 @@ export function TreeCanvas({
     roomEnv.dispose();
     pmremGenerator.dispose();
 
-    const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 210);
-    camera.position.set(0, 4.3, 13.8);
+    const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 210);
+    camera.position.set(0, 9.2, 25.2);
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, 2.2, 0);
+    controls.target.set(0, 2.5, -3.5);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.06;
     controls.minDistance = 2.4;
-    controls.maxDistance = 56;
+    controls.maxDistance = 64;
     controls.minPolarAngle = 0.16;
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
     controls.enablePan = true;
@@ -248,15 +253,15 @@ export function TreeCanvas({
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xfff4de, 1.95);
-    keyLight.position.set(5.5, 9.5, 7.2);
+    keyLight.position.set(7.5, 13.5, 9.5);
     keyLight.castShadow = !isSoftwareGl;
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.near = 1;
-    keyLight.shadow.camera.far = 26;
-    keyLight.shadow.camera.left = -7.5;
-    keyLight.shadow.camera.right = 7.5;
-    keyLight.shadow.camera.top = 7.5;
-    keyLight.shadow.camera.bottom = -7.5;
+    keyLight.shadow.camera.far = 34;
+    keyLight.shadow.camera.left = -10;
+    keyLight.shadow.camera.right = 10;
+    keyLight.shadow.camera.top = 10;
+    keyLight.shadow.camera.bottom = -10;
     keyLight.shadow.bias = -0.0005;
     keyLight.shadow.normalBias = 0.02;
     scene.add(keyLight);
@@ -310,6 +315,76 @@ export function TreeCanvas({
     const ornamentAssets = createOrnamentAssets();
     const marker = createPlacementMarker();
     builtScene.treeGroup.add(marker);
+
+    // Walkable Little Christmas Traveler Avatar + Snow Destination Ring
+    const travelerDisposables: Array<{ dispose: () => void }> = [];
+    const tTrack = <T extends { dispose: () => void }>(item: T): T => {
+      travelerDisposables.push(item);
+      return item;
+    };
+    const travelerGroup = new THREE.Group();
+    const travCoatMat = tTrack(new THREE.MeshStandardMaterial({ color: 0x187942, roughness: 0.72 }));
+    const travScarfMat = tTrack(new THREE.MeshStandardMaterial({ color: 0xd92638, roughness: 0.74 }));
+    const travFurMat = tTrack(new THREE.MeshStandardMaterial({ color: 0xfffaf3, roughness: 0.88 }));
+    const travSkinMat = tTrack(new THREE.MeshStandardMaterial({ color: 0xf7c5a8, roughness: 0.65 }));
+    const travGoldMat = tTrack(
+      new THREE.MeshStandardMaterial({ color: 0xffe066, emissive: 0xffae33, emissiveIntensity: 2.2, roughness: 0.2 }),
+    );
+    const travDarkMat = tTrack(new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 }));
+
+    const tBootGeo = tTrack(new THREE.CylinderGeometry(0.06, 0.07, 0.14, 10));
+    const tBootL = new THREE.Mesh(tBootGeo, travDarkMat);
+    tBootL.position.set(-0.08, 0.07, 0);
+    const tBootR = new THREE.Mesh(tBootGeo, travDarkMat);
+    tBootR.position.set(0.08, 0.07, 0);
+    const tCoat = new THREE.Mesh(tTrack(new THREE.ConeGeometry(0.26, 0.56, 14)), travCoatMat);
+    tCoat.position.y = 0.39;
+    tCoat.castShadow = true;
+    const tHem = new THREE.Mesh(tTrack(new THREE.TorusGeometry(0.25, 0.036, 8, 16)), travFurMat);
+    tHem.position.y = 0.13;
+    tHem.rotation.x = Math.PI / 2;
+    const tScarf = new THREE.Mesh(tTrack(new THREE.TorusGeometry(0.15, 0.042, 8, 16)), travScarfMat);
+    tScarf.position.y = 0.65;
+    tScarf.rotation.x = Math.PI / 2;
+    const tHead = new THREE.Mesh(tTrack(new THREE.SphereGeometry(0.15, 14, 12)), travSkinMat);
+    tHead.position.y = 0.79;
+    tHead.castShadow = true;
+    const tHat = new THREE.Mesh(tTrack(new THREE.ConeGeometry(0.155, 0.28, 12)), travScarfMat);
+    tHat.position.set(0, 0.98, -0.02);
+    tHat.rotation.x = -0.15;
+    const tPom = new THREE.Mesh(tTrack(new THREE.SphereGeometry(0.045, 8, 8)), travFurMat);
+    tPom.position.set(0, 1.12, -0.05);
+    const tLantern = new THREE.Mesh(tTrack(new THREE.OctahedronGeometry(0.07, 0)), travGoldMat);
+    tLantern.position.set(0.22, 0.45, 0.16);
+    const tLight = new THREE.PointLight(0xffb84d, 1.5, 5.5, 1.4);
+    tLight.position.set(0.22, 0.52, 0.16);
+    travelerGroup.add(tBootL, tBootR, tCoat, tHem, tScarf, tHead, tHat, tPom, tLantern, tLight);
+    travelerGroup.position.set(-1.35, groundHeightAt(-1.35, 5.2), 5.2);
+    travelerGroup.rotation.y = Math.PI;
+    scene.add(travelerGroup);
+
+    const destRingGeo = tTrack(new THREE.RingGeometry(0.32, 0.45, 24));
+    const destRingMat = tTrack(
+      new THREE.MeshBasicMaterial({
+        color: 0xffe066,
+        transparent: true,
+        opacity: 0,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+    );
+    const destRing = new THREE.Mesh(destRingGeo, destRingMat);
+    destRing.rotation.x = -Math.PI / 2;
+    destRing.visible = false;
+    scene.add(destRing);
+
+    const walkState = {
+      active: false,
+      targetX: -1.35,
+      targetZ: 5.2,
+      followCamera: false,
+      ringAge: 0,
+    };
 
     const ornamentMeshes: THREE.Group[] = [];
     let hoveredWishIndex: number | null = null;
@@ -498,14 +573,38 @@ export function TreeCanvas({
         while (obj && !obj.userData.houseId) obj = obj.parent;
         const target = obj ? houseById.get(obj.userData.houseId as string) : undefined;
         if (target) {
+          walkState.active = false;
+          travelerGroup.position.set(
+            target.info.porchX,
+            groundHeightAt(target.info.porchX, target.info.porchZ),
+            target.info.porchZ,
+          );
           transitionRef.current.camPos.set(target.info.camX, target.info.camY, target.info.camZ);
           transitionRef.current.target.set(
             target.info.porchX,
-            target.info.porchY + 0.5,
+            target.info.porchY + 0.4,
             target.info.porchZ,
           );
           transitionRef.current.active = true;
           onSelectHouseRef.current(target.info);
+          return;
+        }
+      }
+
+      // Click anywhere on the snowy village ground or footpaths to walk there
+      const groundHits = raycaster.intersectObject(builtScene.groundMesh, false);
+      if (groundHits.length > 0) {
+        const pt = groundHits[0].point;
+        const distFromCenter = Math.hypot(pt.x, pt.z);
+        if (distFromCenter > 3.75 && distFromCenter < 35) {
+          walkState.targetX = THREE.MathUtils.clamp(pt.x, -34, 34);
+          walkState.targetZ = THREE.MathUtils.clamp(pt.z, -34, 34);
+          walkState.active = true;
+          walkState.followCamera = true;
+          walkState.ringAge = 1.0;
+          destRing.position.set(walkState.targetX, groundHeightAt(walkState.targetX, walkState.targetZ) + 0.04, walkState.targetZ);
+          destRing.visible = true;
+          transitionRef.current.active = false;
         }
       }
     };
@@ -626,6 +725,14 @@ export function TreeCanvas({
         }
       }
 
+      if (walkRequestRef.current) {
+        const req = walkRequestRef.current;
+        walkRequestRef.current = null;
+        walkState.active = false;
+        travelerGroup.position.set(req.x, groundHeightAt(req.x, req.z), req.z);
+      }
+
+      let isMovingAvatar = false;
       if (!modalOpenRef.current && keysPressed.size > 0) {
         const moveZ =
           (keysPressed.has('KeyW') || keysPressed.has('ArrowUp') ? 1 : 0) -
@@ -636,6 +743,7 @@ export function TreeCanvas({
 
         if (moveZ !== 0 || moveX !== 0) {
           transitionRef.current.active = false;
+          walkState.active = false;
           camera.getWorldDirection(_moveFwd);
           _moveFwd.y = 0;
           if (_moveFwd.lengthSq() > 1e-6) _moveFwd.normalize();
@@ -646,30 +754,81 @@ export function TreeCanvas({
           _moveDelta.addScaledVector(_moveFwd, moveZ);
           _moveDelta.addScaledVector(_moveRight, moveX);
           if (_moveDelta.lengthSq() > 1e-6) {
+            isMovingAvatar = true;
             const speed =
-              keysPressed.has('ShiftLeft') || keysPressed.has('ShiftRight') ? 10.5 : 6.2;
+              keysPressed.has('ShiftLeft') || keysPressed.has('ShiftRight') ? 11.0 : 6.5;
             _moveDelta.normalize().multiplyScalar(speed * Math.min(delta, 0.1));
             camera.position.add(_moveDelta);
             controls.target.add(_moveDelta);
+            travelerGroup.position.x = THREE.MathUtils.clamp(travelerGroup.position.x + _moveDelta.x, -36, 36);
+            travelerGroup.position.z = THREE.MathUtils.clamp(travelerGroup.position.z + _moveDelta.z, -36, 36);
+            travelerGroup.rotation.y = Math.atan2(_moveDelta.x, _moveDelta.z);
+          }
+        }
+      } else if (!modalOpenRef.current && walkState.active) {
+        const dx = walkState.targetX - travelerGroup.position.x;
+        const dz = walkState.targetZ - travelerGroup.position.z;
+        const dist = Math.hypot(dx, dz);
+        if (dist < 0.22) {
+          walkState.active = false;
+        } else {
+          isMovingAvatar = true;
+          const stepDist = Math.min(dist, 6.8 * Math.min(delta, 0.1));
+          const vx = (dx / dist) * stepDist;
+          const vz = (dz / dist) * stepDist;
+          travelerGroup.position.x += vx;
+          travelerGroup.position.z += vz;
+          travelerGroup.rotation.y = Math.atan2(dx, dz);
+          if (walkState.followCamera) {
+            const camShiftX = THREE.MathUtils.damp(controls.target.x, travelerGroup.position.x, 3.2, delta) - controls.target.x;
+            const camShiftZ = THREE.MathUtils.damp(controls.target.z, travelerGroup.position.z, 3.2, delta) - controls.target.z;
+            controls.target.x += camShiftX;
+            controls.target.z += camShiftZ;
+            camera.position.x += camShiftX;
+            camera.position.z += camShiftZ;
           }
         }
       }
+
+      if (walkState.ringAge > 0) {
+        walkState.ringAge = Math.max(0, walkState.ringAge - delta * 1.15);
+        destRingMat.opacity = walkState.ringAge * 0.85;
+        const ringScale = 1 + (1 - walkState.ringAge) * 0.85;
+        destRing.scale.setScalar(ringScale);
+        if (walkState.ringAge <= 0) destRing.visible = false;
+      }
+
+      const rFromTree = Math.hypot(travelerGroup.position.x, travelerGroup.position.z);
+      if (rFromTree < 3.75) {
+        const safeR = 3.75;
+        if (rFromTree > 0.001) {
+          travelerGroup.position.x = (travelerGroup.position.x / rFromTree) * safeR;
+          travelerGroup.position.z = (travelerGroup.position.z / rFromTree) * safeR;
+        } else {
+          travelerGroup.position.z = safeR;
+        }
+      }
+
+      const groundY = groundHeightAt(travelerGroup.position.x, travelerGroup.position.z);
+      travelerGroup.position.y = groundY + (isMovingAvatar ? Math.abs(Math.sin(elapsed * 10)) * 0.09 : 0);
+      travelerGroup.rotation.z = isMovingAvatar ? Math.sin(elapsed * 10) * 0.08 : 0;
 
       controls.target.x = THREE.MathUtils.clamp(controls.target.x, -44, 44);
       controls.target.z = THREE.MathUtils.clamp(controls.target.z, -44, 44);
       controls.target.y = THREE.MathUtils.clamp(controls.target.y, 0.4, 9.5);
       if (camera.position.y < 0.85) camera.position.y = 0.85;
 
-      // Walking proximity check for receiving English Christmas wishes at any cottage doorstep
+      // Walking proximity check (both traveler avatar and camera target) for receiving English Christmas wishes
       let closestHouse: InteractiveHouseTarget | null = null;
       let closestDist = 5.4;
       const activeTheme = sceneThemeRef.current;
       for (let i = 0; i < builtScene.interactiveHouses.length; i++) {
         const h = builtScene.interactiveHouses[i];
         if (h.info.sceneTheme !== activeTheme) continue;
+        const dAvatar = Math.hypot(travelerGroup.position.x - h.info.porchX, travelerGroup.position.z - h.info.porchZ);
         const dTarget = Math.hypot(controls.target.x - h.info.porchX, controls.target.z - h.info.porchZ);
         const dCam = Math.hypot(camera.position.x - h.info.porchX, camera.position.z - h.info.porchZ);
-        const d = Math.min(dTarget, dCam * 0.88);
+        const d = Math.min(dAvatar, dTarget, dCam * 0.88);
         if (d < closestDist) {
           closestDist = d;
           closestHouse = h;
@@ -751,6 +910,7 @@ export function TreeCanvas({
         else if (m) m.dispose();
       });
 
+      travelerDisposables.forEach((d) => d.dispose());
       starFieldGeo.dispose();
       starFieldMat.dispose();
       snowSystem.dispose();

@@ -37,7 +37,7 @@ export const SCENE_THEMES: SceneThemeMeta[] = [
     id: 'village',
     label: 'Làng Noel',
     headline: 'Ngôi Làng Giáng Sinh Rộng Lớn',
-    subline: 'Dạo quanh 10 ngôi nhà rải rác giữa rừng thông tuyết và nhận lời chúc tiếng Anh ấm áp',
+    subline: 'Dạo quanh 12 ngôi nhà rải rác giữa rừng thông tuyết và nhận lời chúc tiếng Anh ấm áp',
     bgHex: '#253459',
     fogHex: '#6c5a78',
   },

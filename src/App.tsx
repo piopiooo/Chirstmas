@@ -25,6 +25,7 @@ import {
   HangWishModal,
   ReadWishModal,
   ShareModal,
+  VillageMapModal,
   VillageWishModal,
   WishesListModal,
 } from './components/WishModals';
@@ -130,7 +131,7 @@ export default function App() {
 
   const [selectedKind, setSelectedKind] = useState<number>(0);
   const [snowEnabled, setSnowEnabled] = useState<boolean>(true);
-  const [autoRotate, setAutoRotate] = useState<boolean>(true);
+  const [autoRotate, setAutoRotate] = useState<boolean>(false);
   const [musicOn, setMusicOn] = useState<boolean>(false);
   const [carolId, setCarolId] = useState<CarolId>('jingle');
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(false);
@@ -140,6 +141,7 @@ export default function App() {
   const [activeWish, setActiveWish] = useState<WishOrnament | null>(null);
   const [listOpen, setListOpen] = useState<boolean>(false);
   const [shareOpen, setShareOpen] = useState<boolean>(false);
+  const [villageMapOpen, setVillageMapOpen] = useState<boolean>(false);
   const [publishingTree, setPublishingTree] = useState<boolean>(false);
   const [cameraFocus, setCameraFocus] = useState<CameraFocusRequest | null>(null);
   const [activePreset, setActivePreset] = useState<CameraPreset>('overview');
@@ -175,9 +177,9 @@ export default function App() {
       transitionTimerRef.current = window.setTimeout(() => {
         setTransitionCard(null);
         if (nextMeta.id === 'fireworks') {
-          showToast('Công Viên Lễ Hội · WASD / mũi tên dạo quanh, chạm nhà nhận lời chúc tiếng Anh');
+          showToast('Công Viên Lễ Hội · WASD / chạm đất để đi dạo, chạm nhà nhận lời chúc tiếng Anh');
         } else if (nextMeta.id === 'village') {
-          showToast('Ngôi Làng Noel · WASD / mũi tên dạo quanh, chạm ngôi nhà nhận lời chúc tiếng Anh');
+          showToast('Ngôi Làng Noel · WASD / chạm đất để đi dạo, chạm nhà nhận lời chúc tiếng Anh');
         }
       }, 1150);
     },
@@ -265,6 +267,12 @@ export default function App() {
     }
   }, [visitedHouseIds]);
 
+  useEffect(() => {
+    if (!initialTreeId) {
+      showToast('Chạm vào tuyết hoặc bấm WASD để dạo quanh làng · Chạm ngôi nhà nhận lời chúc tiếng Anh');
+    }
+  }, [initialTreeId, showToast]);
+
   const handleOpenHouse = useCallback((house: VillageHouseInfo) => {
     setVisitedHouseIds((prev) => (prev.includes(house.id) ? prev : [...prev, house.id]));
     if (!synthRef.current) synthRef.current = new MusicBoxSynth();
@@ -272,7 +280,9 @@ export default function App() {
     setActiveHouse(house);
   }, []);
 
-  const isAnyModalOpen = Boolean(pendingPoint || activeWish || activeHouse || listOpen || shareOpen);
+  const isAnyModalOpen = Boolean(
+    pendingPoint || activeWish || activeHouse || villageMapOpen || listOpen || shareOpen,
+  );
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -486,15 +496,13 @@ export default function App() {
     handleOpenHouse(nextHouse);
   }, [sceneHouses, visitedHouseIds, activeHouse, handleOpenHouse]);
 
-  const handleTourVillage = useCallback(() => {
-    if (sceneHouses.length === 0) return;
-    const targetHouse =
-      nearbyHouse ||
-      sceneHouses.find((h) => !visitedHouseIds.includes(h.id)) ||
-      sceneHouses[0];
-    setCameraFocus({ house: targetHouse, nonce: Date.now() });
-    handleOpenHouse(targetHouse);
-  }, [sceneHouses, nearbyHouse, visitedHouseIds, handleOpenHouse]);
+  const handleSelectHouseFromMap = useCallback(
+    (house: VillageHouseInfo) => {
+      setCameraFocus({ house, nonce: Date.now() });
+      handleOpenHouse(house);
+    },
+    [handleOpenHouse],
+  );
 
   const daysLeft = getDaysUntilChristmas();
   const countdownText = isChristmasDayOrLater()
@@ -623,12 +631,12 @@ export default function App() {
           {sceneHouses.length > 0 && (
             <button
               type="button"
-              onClick={handleTourVillage}
-              title="Ghé thăm ngôi nhà Giáng sinh và nhận lời chúc tiếng Anh"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-[#14233e]/88 border border-white/15 text-[#fbf3e0] hover:bg-[#1c3054] transition-colors whitespace-nowrap shrink-0"
+              onClick={() => setVillageMapOpen(true)}
+              title="Xem danh sách các ngôi nhà Giáng sinh và nhận lời chúc tiếng Anh"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-[#14233e]/88 border border-[#ffe27a]/40 text-[#ffe27a] hover:bg-[#1c3054] transition-colors whitespace-nowrap shrink-0 tabular-nums"
             >
-              <Home className="w-3.5 h-3.5 text-[#ffe27a]" />
-              <span className="hidden sm:inline">Ghé nhà</span>
+              <Home className="w-3.5 h-3.5" />
+              <span>Nhà Noel · {visitedCountInScene}/{sceneHouses.length}</span>
             </button>
           )}
 
@@ -900,6 +908,15 @@ export default function App() {
         totalHouses={sceneHouses.length}
         onClose={() => setActiveHouse(null)}
         onVisitNext={handleVisitNextHouse}
+      />
+
+      <VillageMapModal
+        isOpen={villageMapOpen}
+        sceneLabel={currentSceneMeta.label}
+        houses={sceneHouses}
+        visitedHouseIds={visitedHouseIds}
+        onClose={() => setVillageMapOpen(false)}
+        onSelectHouse={handleSelectHouseFromMap}
       />
     </div>
   );

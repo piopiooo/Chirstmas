@@ -42,13 +42,13 @@ export const VILLAGE_HOUSE_SPECS: HouseSpec[] = [
     id: 'house-postoffice',
     name: "Santa's Post Office",
     subtitle: 'North Pole Mail & Letters',
-    x: -7.6,
-    z: -6.2,
-    rotY: 0.65,
+    x: -9.2,
+    z: -6.8,
+    rotY: 0.62,
     style: 'postoffice',
     wallTint: 0xfff0dd,
-    roofHex: 0xa61c2b,
-    scale: 1.05,
+    roofHex: 0xb91c2c,
+    scale: 1.38,
     wishes: [
       {
         en: 'May the magic of Christmas fill every corner of your home with warmth, laughter, and endless love. Merry Christmas & Happy New Year!',
@@ -68,13 +68,13 @@ export const VILLAGE_HOUSE_SPECS: HouseSpec[] = [
     id: 'house-bakery',
     name: "Mrs. Claus's Bakery",
     subtitle: 'Gingerbread & Warm Cocoa',
-    x: 8.2,
+    x: 9.4,
     z: -6.6,
-    rotY: -0.68,
+    rotY: -0.64,
     style: 'bakery',
-    wallTint: 0xbd7340,
-    roofHex: 0x8f242c,
-    scale: 1.02,
+    wallTint: 0xc97b44,
+    roofHex: 0x99242c,
+    scale: 1.36,
     wishes: [
       {
         en: 'Wishing you a season sprinkled with sweet moments, warm cocoa by the fire, and joyful memories that stay with you all year long.',
@@ -94,13 +94,13 @@ export const VILLAGE_HOUSE_SPECS: HouseSpec[] = [
     id: 'house-chapel',
     name: 'Starlight Bell Chapel',
     subtitle: 'Carols & Midnight Chimes',
-    x: -14.8,
-    z: -12.8,
-    rotY: 0.72,
+    x: -16.8,
+    z: -13.6,
+    rotY: 0.68,
     style: 'chapel',
-    wallTint: 0xe9e1d5,
+    wallTint: 0xf1e8dc,
     roofHex: 0x334155,
-    scale: 1.08,
+    scale: 1.46,
     wishes: [
       {
         en: 'Peace on Earth, goodwill to all. May this silent, starry Christmas night bring serenity to your heart and light to every path ahead.',
@@ -120,13 +120,13 @@ export const VILLAGE_HOUSE_SPECS: HouseSpec[] = [
     id: 'house-workshop',
     name: 'North Elf Workshop',
     subtitle: 'Handcrafted Toys & Wonders',
-    x: 14.6,
-    z: -12.2,
-    rotY: -0.75,
+    x: 16.4,
+    z: -13.2,
+    rotY: -0.7,
     style: 'workshop',
-    wallTint: 0x2a6b48,
+    wallTint: 0x2c734d,
     roofHex: 0xb91c1c,
-    scale: 1.04,
+    scale: 1.42,
     wishes: [
       {
         en: 'Never lose the childlike wonder of believing in magic. May every wish you hang beneath the tree come brightly true!',
@@ -146,13 +146,13 @@ export const VILLAGE_HOUSE_SPECS: HouseSpec[] = [
     id: 'house-teahouse',
     name: 'Winterberry Tea House',
     subtitle: 'Spiced Cider & Pine Fireside',
-    x: -14.4,
-    z: 2.8,
-    rotY: 1.25,
+    x: -14.8,
+    z: 2.2,
+    rotY: 1.15,
     style: 'teahouse',
-    wallTint: 0xf4dec4,
-    roofHex: 0x7c2d12,
-    scale: 1.0,
+    wallTint: 0xf7e3ca,
+    roofHex: 0x8a3114,
+    scale: 1.34,
     wishes: [
       {
         en: 'Stay cozy, stay bright, and cherish the quiet joy of winter evenings wrapped in kindness and good company.',
@@ -172,13 +172,13 @@ export const VILLAGE_HOUSE_SPECS: HouseSpec[] = [
     id: 'house-stables',
     name: 'Reindeer Stables',
     subtitle: 'Dasher, Dancer & Rudolph',
-    x: 15.2,
-    z: 3.4,
-    rotY: -1.32,
+    x: 15.4,
+    z: 2.6,
+    rotY: -1.18,
     style: 'stables',
-    wallTint: 0xc22b38,
-    roofHex: 0x4a2c18,
-    scale: 1.04,
+    wallTint: 0xc92b39,
+    roofHex: 0x52311a,
+    scale: 1.38,
     wishes: [
       {
         en: 'May your spirit soar as high as Dasher and Dancer through snowy skies—wishing you courage, adventure, and bright horizons!',
@@ -198,13 +198,13 @@ export const VILLAGE_HOUSE_SPECS: HouseSpec[] = [
     id: 'house-conservatory',
     name: 'Snowflake Conservatory',
     subtitle: 'Evergreen Glass & Starlight',
-    x: -9.4,
-    z: 11.4,
-    rotY: 2.35,
+    x: -10.8,
+    z: 10.6,
+    rotY: 2.28,
     style: 'conservatory',
-    wallTint: 0xdbeafe,
-    roofHex: 0x1e4d38,
-    scale: 1.0,
+    wallTint: 0xe0eeff,
+    roofHex: 0x1e563e,
+    scale: 1.32,
     wishes: [
       {
         en: 'Just like every falling snowflake is one of a kind, may your holidays sparkle with moments uniquely precious to you.',
@@ -224,13 +224,13 @@ export const VILLAGE_HOUSE_SPECS: HouseSpec[] = [
     id: 'house-bookshop',
     name: 'Lantern Bookshop',
     subtitle: 'Holiday Tales & Carols',
-    x: 9.6,
-    z: 11.6,
-    rotY: -2.38,
+    x: 11.2,
+    z: 10.8,
+    rotY: -2.28,
     style: 'bookshop',
-    wallTint: 0xe6be8a,
-    roofHex: 0x6b2c20,
-    scale: 1.02,
+    wallTint: 0xedc694,
+    roofHex: 0x763022,
+    scale: 1.34,
     wishes: [
       {
         en: 'May the chapters of your coming year be written with hope, health, and heartwarming stories shared with the ones you love.',
@@ -250,13 +250,13 @@ export const VILLAGE_HOUSE_SPECS: HouseSpec[] = [
     id: 'house-lodge',
     name: 'Frosty Pine Lodge',
     subtitle: 'Mountain Hearth & Firewood',
-    x: -18.8,
-    z: -4.2,
-    rotY: 1.5,
+    x: -20.5,
+    z: -5.4,
+    rotY: 1.35,
     style: 'lodge',
-    wallTint: 0x8f552e,
-    roofHex: 0x7c2026,
-    scale: 1.08,
+    wallTint: 0x9c5c32,
+    roofHex: 0x8a2229,
+    scale: 1.44,
     wishes: [
       {
         en: 'From our warm hearth to yours: may laughter echo through your halls and every cold winter day feel wonderfully golden.',
@@ -276,13 +276,13 @@ export const VILLAGE_HOUSE_SPECS: HouseSpec[] = [
     id: 'house-pavilion',
     name: 'Starlight Gazebo',
     subtitle: 'Northern Lights Outlook',
-    x: 0.4,
-    z: -16.8,
+    x: 0.2,
+    z: -16.2,
     rotY: 0.0,
     style: 'pavilion',
     wallTint: 0xd92638,
     roofHex: 0xb81d2c,
-    scale: 1.08,
+    scale: 1.42,
     wishes: [
       {
         en: 'Let the joyful bells ring out! Wishing you harmony, radiant health, and a symphony of happiness this Christmas season.',
@@ -295,6 +295,58 @@ export const VILLAGE_HOUSE_SPECS: HouseSpec[] = [
       {
         en: 'Merry Christmas and a Happy New Year filled with music, friendship, and sparkling wonder!',
         vi: 'Chúc mừng Giáng sinh và Năm mới ngập tràn âm nhạc, tình bạn và những điều kỳ diệu lấp lánh!',
+      },
+    ],
+  },
+  {
+    id: 'house-cocoa',
+    name: 'Candy Cane Cocoa Cabin',
+    subtitle: 'Marshmallows & Peppermint',
+    x: 20.6,
+    z: -5.2,
+    rotY: -1.35,
+    style: 'bakery',
+    wallTint: 0xffe4d6,
+    roofHex: 0xc81e30,
+    scale: 1.4,
+    wishes: [
+      {
+        en: 'May your mug be overflowing with sweet marshmallows, your home glowing with candlelight, and your heart full of peace.',
+        vi: 'Chúc tách cacao của bạn luôn ngọt ngào ấm áp, mái nhà rực rỡ ánh nến và trái tim đong đầy bình an.',
+      },
+      {
+        en: 'Warmest Christmas blessings to you—may every snowy morning start with excitement and gratitude!',
+        vi: 'Gửi bạn những lời chúc Giáng sinh ấm áp nhất—chúc mỗi sớm mai mùa đông đều bắt đầu bằng niềm hân hoan!',
+      },
+      {
+        en: 'Cheers to cozy sweaters, twinkling stars, and unforgettable winter nights with friends!',
+        vi: 'Chúc mừng những chiếc áo len ấm áp, bầu trời đầy sao lấp lánh và những đêm đông đáng nhớ bên bạn bè!',
+      },
+    ],
+  },
+  {
+    id: 'house-inn',
+    name: 'Snowbell Village Inn',
+    subtitle: 'Lanterns & Cozy Fireplace',
+    x: -7.8,
+    z: -16.8,
+    rotY: 0.35,
+    style: 'lodge',
+    wallTint: 0xf4dec4,
+    roofHex: 0x1e563e,
+    scale: 1.38,
+    wishes: [
+      {
+        en: 'Welcome home for the holidays! May every traveler find warmth, comfort, and true joy this Christmas.',
+        vi: 'Chào mừng bạn về nhà đón lễ! Mong mọi lữ khách đều tìm thấy hơi ấm, sự bình yên và niềm vui đích thực mùa Noel.',
+      },
+      {
+        en: 'May the golden glow of Christmas lanterns guide good fortune and happiness straight to your door.',
+        vi: 'Chúc ánh sáng vàng ấm của đèn lồng Giáng sinh dẫn lối may mắn và hạnh phúc đến tận cửa nhà bạn.',
+      },
+      {
+        en: 'Wishing you a joyful holiday season and a peaceful, prosperous New Year!',
+        vi: 'Chúc bạn một mùa Giáng sinh ngập tràn niềm vui và một Năm mới bình an, thịnh vượng!',
       },
     ],
   },
@@ -632,29 +684,45 @@ export function buildVastChristmasVillage(textures: ProceduralTexturePack): Vill
       }
     }
 
-    // Floating Golden Greeting-Star Beacon above every scattered cottage
-    const baseBeaconY = spec.style === 'chapel' ? 5.65 : spec.style === 'pavilion' ? 4.65 : 3.92;
+    // Floating Golden Greeting-Star Beacon + Warm Glow Halo above every scattered cottage
+    const baseBeaconY = spec.style === 'chapel' ? 5.65 : spec.style === 'pavilion' ? 4.65 : 4.05;
     const beaconMat = track(
       new THREE.MeshStandardMaterial({
         color: 0xffe066,
         emissive: 0xffb703,
-        emissiveIntensity: 2.2,
+        emissiveIntensity: 2.5,
         metalness: 0.4,
         roughness: 0.2,
       }),
     );
     const beacon = new THREE.Mesh(beaconGeo, beaconMat);
+    beacon.scale.setScalar(1.35);
     beacon.position.set(0, baseBeaconY, 0);
+
+    const beaconHalo = new THREE.Sprite(
+      track(
+        new THREE.SpriteMaterial({
+          map: textures.glowSpriteMap,
+          color: 0xffd770,
+          transparent: true,
+          opacity: 0.85,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+      ),
+    );
+    beaconHalo.scale.set(1.6, 1.6, 1);
+    beacon.add(beaconHalo);
     houseGroup.add(beacon);
 
     // Compute world porch & ideal camera overlook coordinates
-    const porchLocal = new THREE.Vector3(0, 0.9, 2.2).multiplyScalar(spec.scale);
+    const porchLocal = new THREE.Vector3(0, 0.9, 2.35).multiplyScalar(spec.scale);
     porchLocal.applyAxisAngle(new THREE.Vector3(0, 1, 0), spec.rotY);
     const porchWorld = new THREE.Vector3(spec.x + porchLocal.x, gy + 0.9, spec.z + porchLocal.z);
 
-    const camLocal = new THREE.Vector3(0, 2.55, 6.4).multiplyScalar(spec.scale);
+    const camLocal = new THREE.Vector3(0, 2.95, 7.6).multiplyScalar(spec.scale);
     camLocal.applyAxisAngle(new THREE.Vector3(0, 1, 0), spec.rotY);
-    const camWorld = new THREE.Vector3(spec.x + camLocal.x, gy + 2.55, spec.z + camLocal.z);
+    const camWorld = new THREE.Vector3(spec.x + camLocal.x, gy + 2.95, spec.z + camLocal.z);
 
     group.add(houseGroup);
     interactiveHouses.push({
@@ -676,6 +744,21 @@ export function buildVastChristmasVillage(textures: ProceduralTexturePack): Vill
       beaconMat,
       baseBeaconY,
     });
+  });
+
+  // Warm Golden Village Neighborhood Lights illuminating cottages & snow paths across the valley
+  const villageLights: Array<[number, number, number]> = [
+    [-11.5, 4.2, -9.5],
+    [11.5, 4.2, -9.5],
+    [-15.0, 4.2, 1.5],
+    [15.0, 4.2, 1.5],
+    [0.0, 4.5, -14.5],
+    [0.0, 4.2, 10.5],
+  ];
+  villageLights.forEach(([lx, ly, lz]) => {
+    const vLight = new THREE.PointLight(0xffb85c, 2.8, 22, 1.15);
+    vLight.position.set(lx, ly, lz);
+    group.add(vLight);
   });
 
   // 2. Winding Cobblestone & Stepping-Stone Footpaths Radiating to Every Cottage + Streetlamps

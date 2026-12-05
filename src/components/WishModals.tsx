@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Check, Copy, Crosshair, Lock, Send, Share2, Trash2, X } from 'lucide-react';
-import type { WishOrnament } from '../types/tree';
+import { Check, Copy, Crosshair, Eye, Home, Lock, MapPin, Send, Share2, Trash2, X } from 'lucide-react';
+import type { VillageHouseInfo, WishOrnament } from '../types/tree';
 import { ORNAMENT_CATALOG } from '../types/tree';
 import { OrnamentIcon } from './OrnamentIcon';
 
@@ -188,7 +188,7 @@ interface ReadWishModalProps {
   canRead: boolean;
   canDelete: boolean;
   onClose: () => void;
-  onUnlockPreview?: () => void;
+  onUnlockPreview: () => void;
   onDelete: (wish: WishOrnament) => void;
 }
 
@@ -197,6 +197,7 @@ export function ReadWishModal({
   canRead,
   canDelete,
   onClose,
+  onUnlockPreview,
   onDelete,
 }: ReadWishModalProps) {
   if (!wish) return null;
@@ -263,8 +264,16 @@ export function ReadWishModal({
               <div className="flex flex-col items-start gap-3">
                 <div className="flex items-center gap-2 text-sm text-[#8a2330] font-medium">
                   <Lock className="w-4 h-4 shrink-0" />
-                  <span>Lời chúc này chỉ chủ cây mới đọc được.</span>
+                  <span>Lời chúc sẽ được mở vào ngày Giáng sinh 25/12.</span>
                 </div>
+                <button
+                  type="button"
+                  onClick={onUnlockPreview}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f6ebd9] hover:bg-[#ebd9bc] text-[#17332b] transition-colors"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  Mở xem trước
+                </button>
               </div>
             )}
           </div>
@@ -378,7 +387,7 @@ export function WishesListModal({
                           <span className="text-xs font-normal text-[#6f877d]">· {meta.shortLabel}</span>
                         </div>
                         <p className="text-xs text-[#4b675d] mt-0.5 line-clamp-2">
-                          {canRead ? w.msg : 'Lời chúc riêng tư, chỉ chủ cây đọc được'}
+                          {canRead ? w.msg : 'Lời chúc được giữ bí mật đến ngày 25/12'}
                         </p>
                       </div>
                     </div>
@@ -720,6 +729,108 @@ export function VillageWishModal({
             >
               Ghé nhà tiếp theo
             </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+interface VillageMapModalProps {
+  isOpen: boolean;
+  sceneLabel: string;
+  houses: VillageHouseInfo[];
+  visitedHouseIds: string[];
+  onClose: () => void;
+  onSelectHouse: (house: VillageHouseInfo) => void;
+}
+
+export function VillageMapModal({
+  isOpen,
+  sceneLabel,
+  houses,
+  visitedHouseIds,
+  onClose,
+  onSelectHouse,
+}: VillageMapModalProps) {
+  if (!isOpen) return null;
+
+  const visitedSet = new Set(visitedHouseIds);
+  const visitedCount = houses.filter((h) => visitedSet.has(h.id)).length;
+
+  return (
+    <div
+      className="fixed inset-0 z-40 flex items-center justify-center p-4 bg-[#0e172a]/70"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="village-map-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="w-full max-w-xl max-h-[82vh] flex flex-col rounded-2xl bg-[#fffaf0] text-[#17332b] border border-[#ebd9be] shadow-2xl overflow-hidden">
+        <div
+          className="h-1.5 w-full shrink-0"
+          style={{
+            background:
+              'repeating-linear-gradient(135deg, #e63946 0 12px, #fffaf0 12px 20px, #1f8a4c 20px 32px, #fffaf0 32px 40px)',
+          }}
+        />
+
+        <div className="p-6 flex-1 flex flex-col min-h-0">
+          <div className="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <h2 id="village-map-title" className="font-display text-2xl font-bold text-[#17332b] leading-tight">
+                {sceneLabel} · Các ngôi nhà Noel
+              </h2>
+              <p className="text-xs text-[#5d766d] mt-1 tabular-nums">
+                Đã ghé {visitedCount}/{houses.length} ngôi nhà · Chọn một ngôi nhà để đến tận hiên nhận lời chúc tiếng Anh
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-1.5 rounded-lg text-[#6a8279] hover:text-[#17332b] hover:bg-[#f2e6d3] transition-colors"
+              aria-label="Đóng"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="flex-1 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 pr-1">
+            {houses.map((house) => {
+              const isVisited = visitedSet.has(house.id);
+              const sampleWish = house.wishes[0]?.en || 'Merry Christmas!';
+              return (
+                <button
+                  key={house.id}
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onSelectHouse(house);
+                  }}
+                  className="text-left p-3.5 rounded-xl bg-white hover:bg-[#fff4de] border border-[#e6d7bf] transition-colors flex flex-col justify-between gap-2"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                          isVisited ? 'bg-[#dcfce7] text-[#15803d]' : 'bg-[#fef3c7] text-[#b45309]'
+                        }`}
+                      >
+                        {isVisited ? <Check className="w-4 h-4" /> : <Home className="w-4 h-4" />}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-[#17332b] truncate">{house.name}</p>
+                        <p className="text-[11px] text-[#6f877d] truncate">{house.subtitle}</p>
+                      </div>
+                    </div>
+                    <MapPin className="w-3.5 h-3.5 text-[#d62839] shrink-0 mt-1" />
+                  </div>
+                  <p className="text-[11px] italic text-[#4b675d] line-clamp-2">“{sampleWish}”</p>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

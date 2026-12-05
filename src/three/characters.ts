@@ -214,7 +214,7 @@ export function createChristmasCharacters(
 
   // Standing Waving Santa Claus by the tree (shared)
   const groundSanta = new THREE.Group();
-  groundSanta.position.set(-2.35, 0.02, 1.45);
+  groundSanta.position.set(-3.45, 0.02, 2.25);
   groundSanta.rotation.y = 0.55;
   const gsBootGeo = track(new THREE.CylinderGeometry(0.075, 0.085, 0.14, 10));
   const gsBootL = new THREE.Mesh(gsBootGeo, darkInkMat);
@@ -393,15 +393,15 @@ export function createChristmasCharacters(
   villageGroup.add(villageWorld.group);
   const interactiveHouses: InteractiveHouseTarget[] = [...villageWorld.interactiveHouses];
 
-  const villageFawn = buildFawn(3.35, -0.75, -0.95);
+  const villageFawn = buildFawn(4.45, -1.05, -0.95);
   villageGroup.add(villageFawn.fawnGroup);
 
-  const villagePenguin = buildPenguin(1.42, 2.38, -0.3, false);
+  const villagePenguin = buildPenguin(2.15, 3.45, -0.3, false);
   villageGroup.add(villagePenguin.group);
 
   // Bunny
   const bunnyGroup = new THREE.Group();
-  bunnyGroup.position.set(-1.35, 0.02, 2.25);
+  bunnyGroup.position.set(-2.05, 0.02, 3.35);
   bunnyGroup.rotation.y = 0.45;
   const bunnyBody = new THREE.Mesh(track(new THREE.SphereGeometry(0.135, 14, 12)), furWhiteMat);
   bunnyBody.position.y = 0.13;
@@ -450,7 +450,7 @@ export function createChristmasCharacters(
   signTex.colorSpace = THREE.SRGBColorSpace;
 
   const poleGroup = new THREE.Group();
-  poleGroup.position.set(-1.35, 0.02, 2.45);
+  poleGroup.position.set(-2.15, 0.02, 3.45);
   poleGroup.rotation.y = 0.28;
   for (let s = 0; s < 6; s++) {
     const seg = new THREE.Mesh(track(new THREE.CylinderGeometry(0.075, 0.075, 0.22, 12)), s % 2 === 0 ? redSuitMat : furWhiteMat);
@@ -522,9 +522,9 @@ export function createChristmasCharacters(
     return { llama, neckPivot };
   }
 
-  const llamaL = buildFestiveLlama(-2.95, -0.1, 0.65);
-  const llamaR = buildFestiveLlama(3.65, -0.95, -0.85);
-  const npFawn = buildFawn(1.45, 2.3, -0.45);
+  const llamaL = buildFestiveLlama(-4.15, -0.2, 0.65);
+  const llamaR = buildFestiveLlama(4.65, -1.35, -0.85);
+  const npFawn = buildFawn(2.15, 3.35, -0.45);
   northpoleGroup.add(llamaL.llama, llamaR.llama, npFawn.fawnGroup);
 
   // =========================================================================
@@ -630,41 +630,41 @@ export function createChristmasCharacters(
   );
 
   // Vast market plaza floor
-  const marketPlaza = new THREE.Mesh(track(new THREE.PlaneGeometry(34, 24)), cobblePlazaMat);
+  const marketPlaza = new THREE.Mesh(track(new THREE.PlaneGeometry(54, 42)), cobblePlazaMat);
   marketPlaza.rotation.x = -Math.PI / 2;
-  marketPlaza.position.set(0, 0.022, -4.2);
+  marketPlaza.position.set(0, 0.022, -6.0);
   marketPlaza.receiveShadow = true;
 
-  // Front cobblestone boulevard leading out from the plaza (Image 2)
-  const boulevardStreet = new THREE.Mesh(track(new THREE.PlaneGeometry(9.6, 20)), cobbleStreetMat);
+  // Wide grand cobblestone boulevard leading out from the plaza
+  const boulevardStreet = new THREE.Mesh(track(new THREE.PlaneGeometry(16, 24)), cobbleStreetMat);
   boulevardStreet.rotation.x = -Math.PI / 2;
-  boulevardStreet.position.set(0, 0.025, 11.8);
+  boulevardStreet.position.set(0, 0.025, 13.5);
   boulevardStreet.receiveShadow = true;
 
-  // Stone sidewalk curbs along the cobblestone avenue
-  const sidewalkGeo = track(new THREE.BoxGeometry(3.2, 0.14, 20));
+  // Stone sidewalk curbs along the wide avenue
+  const sidewalkGeo = track(new THREE.BoxGeometry(2.8, 0.14, 24));
   const sidewalkL = new THREE.Mesh(sidewalkGeo, stoneMat);
-  sidewalkL.position.set(-6.1, 0.07, 11.8);
+  sidewalkL.position.set(-9.2, 0.07, 13.5);
   const sidewalkR = new THREE.Mesh(sidewalkGeo, stoneMat);
-  sidewalkR.position.set(6.1, 0.07, 11.8);
+  sidewalkR.position.set(9.2, 0.07, 13.5);
   fireworksGroup.add(marketPlaza, boulevardStreet, sidewalkL, sidewalkR);
 
-  // Illuminated Festival Promenade Deck + Rear Tramway Avenue (Image 1 top street)
+  // Illuminated Festival Promenade Deck + Rear Tramway Avenue pushed well back for airy spaciousness
   const fairgroundDeck = new THREE.Mesh(
-    track(new THREE.BoxGeometry(34, 0.24, 9.5)),
+    track(new THREE.BoxGeometry(52, 0.24, 11.5)),
     track(new THREE.MeshStandardMaterial({ color: 0x2c2745, roughness: 0.72 })),
   );
-  fairgroundDeck.position.set(0, 0.1, -13.2);
+  fairgroundDeck.position.set(0, 0.1, -21.0);
   const tramRoad = new THREE.Mesh(
-    track(new THREE.BoxGeometry(42, 0.06, 3.6)),
+    track(new THREE.BoxGeometry(58, 0.06, 4.0)),
     track(new THREE.MeshStandardMaterial({ color: 0x3b3847, roughness: 0.85 })),
   );
-  tramRoad.position.set(0, 0.22, -16.8);
-  const tramRailGeo = track(new THREE.BoxGeometry(42, 0.04, 0.08));
+  tramRoad.position.set(0, 0.22, -25.8);
+  const tramRailGeo = track(new THREE.BoxGeometry(58, 0.04, 0.08));
   const railA = new THREE.Mesh(tramRailGeo, goldMat);
-  railA.position.set(0, 0.26, -16.4);
+  railA.position.set(0, 0.26, -25.3);
   const railB = new THREE.Mesh(tramRailGeo, goldMat);
-  railB.position.set(0, 0.26, -17.2);
+  railB.position.set(0, 0.26, -26.3);
   fireworksGroup.add(fairgroundDeck, tramRoad, railA, railB);
 
   // Gliding Illuminated Christmas Streetcars / Trams on the rear avenue
@@ -685,30 +685,30 @@ export function createChristmasCharacters(
     return tram;
   }
   const tramA = buildStreetcar(0xc81e30);
-  tramA.position.set(-10, 0.25, -16.4);
+  tramA.position.set(-14, 0.25, -25.3);
   const tramB = buildStreetcar(0x2563eb);
-  tramB.position.set(12, 0.25, -17.2);
+  tramB.position.set(14, 0.25, -26.3);
   tramB.rotation.y = Math.PI;
   fireworksGroup.add(tramA, tramB);
 
-  // Warm Glowing Plaza Rings around the Hero Tree
-  const plazaRing = new THREE.Mesh(track(new THREE.RingGeometry(3.8, 3.96, 48)), neonGoldMat);
+  // Warm Glowing Plaza Rings around the Grand Hero Tree
+  const plazaRing = new THREE.Mesh(track(new THREE.RingGeometry(4.4, 4.58, 48)), neonGoldMat);
   plazaRing.rotation.x = -Math.PI / 2;
   plazaRing.position.y = 0.035;
-  const outerParkRing = new THREE.Mesh(track(new THREE.RingGeometry(8.2, 8.36, 64)), neonCyanMat);
+  const outerParkRing = new THREE.Mesh(track(new THREE.RingGeometry(10.2, 10.38, 64)), neonCyanMat);
   outerParkRing.rotation.x = -Math.PI / 2;
   outerParkRing.position.y = 0.036;
   fireworksGroup.add(plazaRing, outerParkRing);
 
-  // B. 1. GIANT WARM-GOLDEN & NEON FERRIS WHEEL at (-2.4, 0.22, -12.6)
+  // B. 1. GIANT WARM-GOLDEN & NEON FERRIS WHEEL centered in rear skyline at (0, 0.22, -21.0)
   const ferrisGroup = new THREE.Group();
-  ferrisGroup.position.set(-2.4, 0.22, -12.6);
-  const ferrisLegGeo = track(new THREE.CylinderGeometry(0.12, 0.16, 5.6, 8));
+  ferrisGroup.position.set(0, 0.22, -21.0);
+  const ferrisLegGeo = track(new THREE.CylinderGeometry(0.12, 0.16, 6.2, 8));
   [
-    [-1.75, 2.5, -0.38, -0.32],
-    [1.75, 2.5, -0.38, 0.32],
-    [-1.75, 2.5, 0.38, -0.32],
-    [1.75, 2.5, 0.38, 0.32],
+    [-1.95, 2.8, -0.38, -0.32],
+    [1.95, 2.8, -0.38, 0.32],
+    [-1.95, 2.8, 0.38, -0.32],
+    [1.95, 2.8, 0.38, 0.32],
   ].forEach(([lx, ly, lz, rz]) => {
     const leg = new THREE.Mesh(ferrisLegGeo, neonGoldMat);
     leg.position.set(lx, ly, lz);
@@ -717,32 +717,32 @@ export function createChristmasCharacters(
   });
 
   const ferrisWheelPivot = new THREE.Group();
-  ferrisWheelPivot.position.set(0, 4.95, 0);
-  const outerWheelRimA = new THREE.Mesh(track(new THREE.TorusGeometry(3.85, 0.085, 10, 48)), neonGoldMat);
+  ferrisWheelPivot.position.set(0, 5.45, 0);
+  const outerWheelRimA = new THREE.Mesh(track(new THREE.TorusGeometry(4.25, 0.09, 10, 48)), neonGoldMat);
   outerWheelRimA.position.z = 0.25;
-  const outerWheelRimB = new THREE.Mesh(track(new THREE.TorusGeometry(3.85, 0.085, 10, 48)), neonCyanMat);
+  const outerWheelRimB = new THREE.Mesh(track(new THREE.TorusGeometry(4.25, 0.09, 10, 48)), neonCyanMat);
   outerWheelRimB.position.z = -0.25;
-  const innerWheelRim = new THREE.Mesh(track(new THREE.TorusGeometry(2.65, 0.06, 8, 40)), neonMagentaMat);
-  const ferrisHub = new THREE.Mesh(track(new THREE.CylinderGeometry(0.52, 0.52, 0.78, 16)), neonGoldMat);
+  const innerWheelRim = new THREE.Mesh(track(new THREE.TorusGeometry(2.9, 0.06, 8, 40)), neonMagentaMat);
+  const ferrisHub = new THREE.Mesh(track(new THREE.CylinderGeometry(0.55, 0.55, 0.78, 16)), neonGoldMat);
   ferrisHub.rotation.x = Math.PI / 2;
   ferrisWheelPivot.add(outerWheelRimA, outerWheelRimB, innerWheelRim, ferrisHub);
 
   const ferrisGondolas: THREE.Group[] = [];
-  const spokeGeo = track(new THREE.CylinderGeometry(0.032, 0.032, 3.85, 6));
-  const gondolaGeo = track(new THREE.BoxGeometry(0.44, 0.38, 0.5));
-  const gondolaRoofGeo = track(new THREE.ConeGeometry(0.34, 0.22, 4));
+  const spokeGeo = track(new THREE.CylinderGeometry(0.032, 0.032, 4.25, 6));
+  const gondolaGeo = track(new THREE.BoxGeometry(0.46, 0.38, 0.52));
+  const gondolaRoofGeo = track(new THREE.ConeGeometry(0.35, 0.22, 4));
   for (let i = 0; i < 14; i++) {
     const a = (i / 14) * Math.PI * 2;
     const spoke = new THREE.Mesh(spokeGeo, i % 2 === 0 ? neonGoldMat : warmWindowMat);
-    spoke.position.set(Math.cos(a) * 1.92, Math.sin(a) * 1.92, 0);
+    spoke.position.set(Math.cos(a) * 2.12, Math.sin(a) * 2.12, 0);
     spoke.rotation.z = a - Math.PI / 2;
     ferrisWheelPivot.add(spoke);
 
-    addBlinkBulb(ferrisWheelPivot, Math.cos(a) * 3.85, Math.sin(a) * 3.85, 0.34, i, 1.35);
-    addBlinkBulb(ferrisWheelPivot, Math.cos(a) * 2.65, Math.sin(a) * 2.65, 0.16, i + 3, 1.1);
+    addBlinkBulb(ferrisWheelPivot, Math.cos(a) * 4.25, Math.sin(a) * 4.25, 0.34, i, 1.35);
+    addBlinkBulb(ferrisWheelPivot, Math.cos(a) * 2.9, Math.sin(a) * 2.9, 0.16, i + 3, 1.1);
 
     const gondola = new THREE.Group();
-    gondola.position.set(Math.cos(a) * 3.85, Math.sin(a) * 3.85, 0);
+    gondola.position.set(Math.cos(a) * 4.25, Math.sin(a) * 4.25, 0);
     const cabin = new THREE.Mesh(gondolaGeo, i % 3 === 0 ? neonRedMat : i % 3 === 1 ? neonGoldMat : warmWindowMat);
     cabin.position.y = -0.26;
     const gRoof = new THREE.Mesh(gondolaRoofGeo, carnivalTrimMat);
@@ -755,9 +755,9 @@ export function createChristmasCharacters(
   ferrisGroup.add(ferrisWheelPivot);
   fireworksGroup.add(ferrisGroup);
 
-  // 2. LOOPING NEON ROLLER COASTER at right-rear (6.2, 0.22, -12.4)
+  // 2. LOOPING NEON ROLLER COASTER at right-rear (13.5, 0.22, -19.5)
   const coasterGroup = new THREE.Group();
-  coasterGroup.position.set(6.2, 0.22, -12.4);
+  coasterGroup.position.set(13.5, 0.22, -19.5);
   const coasterCurve = new THREE.CatmullRomCurve3(
     [
       new THREE.Vector3(-2.8, 0.6, 1.2),
@@ -795,9 +795,9 @@ export function createChristmasCharacters(
   }
   fireworksGroup.add(coasterGroup);
 
-  // 3. TALL BLINK-BLINK BOOSTER DROP TOWER (Far Left: -10.8, 0, -11.8)
+  // 3. TALL BLINK-BLINK BOOSTER DROP TOWER (Far Left: -18.5, 0, -19.2)
   const dropTowerGroup = new THREE.Group();
-  dropTowerGroup.position.set(-10.8, 0, -11.8);
+  dropTowerGroup.position.set(-18.5, 0, -19.2);
   const dtSpine = new THREE.Mesh(track(new THREE.BoxGeometry(0.38, 9.0, 0.38)), glassTowerMat);
   dtSpine.position.y = 4.5;
   const dtRailL = new THREE.Mesh(track(new THREE.CylinderGeometry(0.05, 0.05, 9.0, 8)), neonRedMat);
@@ -816,9 +816,9 @@ export function createChristmasCharacters(
   dropTowerGroup.add(dropCarriage);
   fireworksGroup.add(dropTowerGroup);
 
-  // 4. STAR-FLYER SWING TOWER (Far Right: 12.2, 0, -11.2)
+  // 4. STAR-FLYER SWING TOWER (Far Right: 20.5, 0, -18.5)
   const starFlyerGroup = new THREE.Group();
-  starFlyerGroup.position.set(12.2, 0, -11.2);
+  starFlyerGroup.position.set(20.5, 0, -18.5);
   const sfPole = new THREE.Mesh(track(new THREE.CylinderGeometry(0.18, 0.28, 8.4, 12)), neonCyanMat);
   sfPole.position.y = 4.2;
   starFlyerGroup.add(sfPole);
@@ -841,22 +841,14 @@ export function createChristmasCharacters(
   starFlyerGroup.add(starFlyerSpin);
   fireworksGroup.add(starFlyerGroup);
 
-  // 5. COZY RED-ROOFED CHRISTMAS MARKET CHALETS & PARASOLS (Image 1)
+  // 5. COZY RED-ROOFED CHRISTMAS MARKET CHALETS (widely spaced around outer plaza arc)
   const marketChalets: Array<{ x: number; z: number; rot: number; w: number; hasParasol: boolean }> = [
-    { x: -5.4, z: -2.0, rot: 0.42, w: 2.3, hasParasol: true },
-    { x: -6.2, z: -5.4, rot: 0.28, w: 2.4, hasParasol: false },
-    { x: -9.6, z: -3.2, rot: 0.55, w: 2.5, hasParasol: true },
-    { x: -9.8, z: -6.8, rot: 0.35, w: 2.4, hasParasol: false },
-    { x: -13.2, z: -4.6, rot: 0.65, w: 2.4, hasParasol: true },
-    { x: -12.6, z: -0.6, rot: 0.85, w: 2.4, hasParasol: false },
-    { x: 5.4, z: -2.2, rot: -0.45, w: 2.3, hasParasol: true },
-    { x: 6.4, z: -5.6, rot: -0.28, w: 2.4, hasParasol: false },
-    { x: 10.2, z: -3.4, rot: -0.58, w: 2.5, hasParasol: true },
-    { x: 13.0, z: -0.8, rot: -0.85, w: 2.4, hasParasol: false },
-    { x: -5.8, z: -8.6, rot: 0.15, w: 2.6, hasParasol: false },
-    { x: 1.8, z: -8.4, rot: -0.08, w: 2.7, hasParasol: true },
-    { x: 6.2, z: -8.6, rot: -0.22, w: 2.4, hasParasol: false },
-    { x: -5.8, z: 1.5, rot: 0.65, w: 2.2, hasParasol: true },
+    { x: -8.6, z: -6.8, rot: 0.45, w: 2.3, hasParasol: true },
+    { x: 8.6, z: -6.8, rot: -0.45, w: 2.3, hasParasol: true },
+    { x: -11.4, z: -11.2, rot: 0.35, w: 2.4, hasParasol: false },
+    { x: 11.4, z: -11.2, rot: -0.35, w: 2.4, hasParasol: false },
+    { x: -5.2, z: -13.6, rot: 0.15, w: 2.5, hasParasol: true },
+    { x: 5.2, z: -13.6, rot: -0.15, w: 2.5, hasParasol: true },
   ];
 
   const parasolPoleGeo = track(new THREE.CylinderGeometry(0.035, 0.04, 1.75, 8));
@@ -906,9 +898,9 @@ export function createChristmasCharacters(
     fireworksGroup.add(chalet);
   });
 
-  // 6. DOUBLE-STAIRCASE WOODEN PEDESTRIAN BRIDGE on Right Flank (Image 1)
+  // 6. DOUBLE-STAIRCASE WOODEN PEDESTRIAN BRIDGE on Far Right Flank
   const bridgeGroup = new THREE.Group();
-  bridgeGroup.position.set(10.6, 0, -6.4);
+  bridgeGroup.position.set(16.8, 0, -14.8);
   bridgeGroup.rotation.y = -0.35;
   const bridgeDeck = new THREE.Mesh(track(new THREE.BoxGeometry(3.4, 0.22, 1.45)), timberMat);
   bridgeDeck.position.y = 1.55;
@@ -934,11 +926,11 @@ export function createChristmasCharacters(
   bridgeGroup.add(bridgeDeck, rampL, rampR, bRailF, bRailB);
   fireworksGroup.add(bridgeGroup);
 
-  // 7. TWO GLOWING STRIPED CAROUSEL PAGODAS IN THE MARKET PLAZA (Image 1)
+  // 7. TWO GLOWING STRIPED CAROUSEL PAGODAS spaced generously on opposite plaza corners
   const marketCarousels: THREE.Group[] = [];
   [
-    { x: -3.2, z: -6.8, s: 1.05 },
-    { x: 6.2, z: 0.9, s: 0.95 },
+    { x: -10.5, z: -0.6, s: 1.05 },
+    { x: 10.5, z: -0.6, s: 1.0 },
   ].forEach((cfg) => {
     const cGrp = new THREE.Group();
     cGrp.position.set(cfg.x, 0, cfg.z);
@@ -968,7 +960,7 @@ export function createChristmasCharacters(
     marketCarousels.push(spinPivot);
   });
 
-  // 8. BRIGHT RED "WINTER BARN" + CIRCUS TENT (Carnival campus)
+  // 8. BRIGHT RED "WINTER BARN" + CIRCUS TENT set cleanly in the spacious rear fairground
   const barnCanvas = document.createElement('canvas');
   barnCanvas.width = 256;
   barnCanvas.height = 96;
@@ -987,8 +979,8 @@ export function createChristmasCharacters(
   barnSignTex.colorSpace = THREE.SRGBColorSpace;
 
   const barnGroup = new THREE.Group();
-  barnGroup.position.set(10.6, 0, 2.8);
-  barnGroup.rotation.y = -0.92;
+  barnGroup.position.set(7.8, 0, -17.6);
+  barnGroup.rotation.y = -0.35;
   const barnBody = new THREE.Mesh(track(new THREE.BoxGeometry(2.9, 1.75, 2.4)), carnivalBarnRedMat);
   barnBody.position.y = 0.875;
   barnBody.castShadow = true;
@@ -1020,7 +1012,7 @@ export function createChristmasCharacters(
   fireworksGroup.add(barnGroup);
 
   const circusGroup = new THREE.Group();
-  circusGroup.position.set(-12.6, 0, -8.5);
+  circusGroup.position.set(-9.5, 0, -18.2);
   const circusBase = new THREE.Mesh(track(new THREE.CylinderGeometry(1.85, 1.95, 1.2, 16)), warmWindowMat);
   circusBase.position.y = 0.6;
   const circusRoof = new THREE.Mesh(track(new THREE.ConeGeometry(2.2, 1.55, 16)), carnivalBarnRedMat);
@@ -1081,210 +1073,221 @@ export function createChristmasCharacters(
   ]);
   const candyCaneGeo = track(new THREE.TubeGeometry(caneCurve, 24, 0.068, 8, false));
 
-  for (let side = -1; side <= 1; side += 2) {
-    for (let h = 0; h < 4; h++) {
-      const hz = 4.6 + h * 4.55;
-      const hx = side * 8.25;
-      const wallH = 2.55 + (h % 2) * 0.25;
-      const cottage = new THREE.Group();
-      cottage.position.set(hx, 0, hz);
-      cottage.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+  const fwCottagePlacements: Array<{ x: number; z: number; rotY: number; wallH: number; tintIdx: number; porchDx: number; porchDz: number }> = [
+    { x: -14.6, z: 17.8, rotY: 1.12, wallH: 2.5, tintIdx: 0, porchDx: 2.5, porchDz: -1.1 },
+    { x: 14.6, z: 17.8, rotY: -1.12, wallH: 2.65, tintIdx: 1, porchDx: -2.5, porchDz: -1.1 },
+    { x: -16.2, z: 7.6, rotY: 1.28, wallH: 2.6, tintIdx: 2, porchDx: 2.6, porchDz: -0.7 },
+    { x: 16.2, z: 7.6, rotY: -1.28, wallH: 2.5, tintIdx: 3, porchDx: -2.6, porchDz: -0.7 },
+    { x: -18.4, z: -2.8, rotY: 1.05, wallH: 2.7, tintIdx: 3, porchDx: 2.4, porchDz: 1.3 },
+    { x: 18.4, z: -2.8, rotY: -1.05, wallH: 2.55, tintIdx: 0, porchDx: -2.4, porchDz: 1.3 },
+    { x: -17.0, z: -12.2, rotY: 0.78, wallH: 2.6, tintIdx: 1, porchDx: 2.0, porchDz: 2.0 },
+    { x: 17.0, z: -12.2, rotY: -0.78, wallH: 2.7, tintIdx: 2, porchDx: -2.0, porchDz: 2.0 },
+  ];
 
-      // Stone foundation plinth
-      const plinth = new THREE.Mesh(track(new THREE.BoxGeometry(4.05, 0.32, 2.7)), stoneMat);
-      plinth.position.y = 0.16;
-      cottage.add(plinth);
+  fwCottagePlacements.forEach((cfg, h) => {
+    const hx = cfg.x;
+    const hz = cfg.z;
+    const wallH = cfg.wallH;
+    const cottage = new THREE.Group();
+    cottage.position.set(hx, 0, hz);
+    cottage.rotation.y = cfg.rotY;
 
-      // Richly textured half-timbered Christmas cottage body
-      const body = new THREE.Mesh(
-        track(new THREE.BoxGeometry(3.9, wallH, 2.55)),
-        cottageTimberMats[(h + (side > 0 ? 1 : 0)) % cottageTimberMats.length],
-      );
-      body.position.y = 0.32 + wallH / 2;
-      body.castShadow = true;
-      body.receiveShadow = true;
-      cottage.add(body);
+    // Stone foundation plinth
+    const plinth = new THREE.Mesh(track(new THREE.BoxGeometry(4.05, 0.32, 2.7)), stoneMat);
+    plinth.position.y = 0.16;
+    cottage.add(plinth);
 
-      // Steep pitched roof + thick snow slopes + chimney
-      const gable = new THREE.Mesh(cottageGableGeo, darkTimberMat);
-      gable.position.y = 0.32 + wallH;
-      const roofSlopeL = new THREE.Mesh(snowRoofSlopeGeo, roofTileMat);
-      roofSlopeL.position.set(-1.14, 0.32 + wallH + 0.78, 0);
-      roofSlopeL.rotation.z = 0.62;
-      const roofSlopeR = new THREE.Mesh(snowRoofSlopeGeo, roofTileMat);
-      roofSlopeR.position.set(1.14, 0.32 + wallH + 0.78, 0);
-      roofSlopeR.rotation.z = -0.62;
-      const snowSlopeL = new THREE.Mesh(snowRoofSlopeGeo, snowMat);
-      snowSlopeL.position.set(-1.12, 0.32 + wallH + 0.87, 0);
-      snowSlopeL.rotation.z = 0.62;
-      const snowSlopeR = new THREE.Mesh(snowRoofSlopeGeo, snowMat);
-      snowSlopeR.position.set(1.12, 0.32 + wallH + 0.87, 0);
-      snowSlopeR.rotation.z = -0.62;
-      const chimney = new THREE.Mesh(cottageChimneyGeo, carnivalBarnRedMat);
-      chimney.position.set(1.05, 0.32 + wallH + 1.25, -0.55);
-      const chimneyCap = new THREE.Mesh(cottageChimneyCapGeo, snowMat);
-      chimneyCap.position.set(1.05, 0.32 + wallH + 1.85, -0.55);
-      cottage.add(gable, roofSlopeL, roofSlopeR, snowSlopeL, snowSlopeR, chimney, chimneyCap);
+    // Richly textured half-timbered Christmas cottage body
+    const body = new THREE.Mesh(
+      track(new THREE.BoxGeometry(3.9, wallH, 2.55)),
+      cottageTimberMats[cfg.tintIdx % cottageTimberMats.length],
+    );
+    body.position.y = 0.32 + wallH / 2;
+    body.castShadow = true;
+    body.receiveShadow = true;
+    cottage.add(body);
 
-      // Candy-cane striped shopfront awning
-      const awning = new THREE.Mesh(awningStripeGeo, candyStripeMat);
-      awning.position.set(0, 2.08, 1.56);
-      awning.rotation.x = 0.32;
-      cottage.add(awning);
+    // Steep pitched roof + thick snow slopes + chimney
+    const gable = new THREE.Mesh(cottageGableGeo, darkTimberMat);
+    gable.position.y = 0.32 + wallH;
+    const roofSlopeL = new THREE.Mesh(snowRoofSlopeGeo, roofTileMat);
+    roofSlopeL.position.set(-1.14, 0.32 + wallH + 0.78, 0);
+    roofSlopeL.rotation.z = 0.62;
+    const roofSlopeR = new THREE.Mesh(snowRoofSlopeGeo, roofTileMat);
+    roofSlopeR.position.set(1.14, 0.32 + wallH + 0.78, 0);
+    roofSlopeR.rotation.z = -0.62;
+    const snowSlopeL = new THREE.Mesh(snowRoofSlopeGeo, snowMat);
+    snowSlopeL.position.set(-1.12, 0.32 + wallH + 0.87, 0);
+    snowSlopeL.rotation.z = 0.62;
+    const snowSlopeR = new THREE.Mesh(snowRoofSlopeGeo, snowMat);
+    snowSlopeR.position.set(1.12, 0.32 + wallH + 0.87, 0);
+    snowSlopeR.rotation.z = -0.62;
+    const chimney = new THREE.Mesh(cottageChimneyGeo, carnivalBarnRedMat);
+    chimney.position.set(1.05, 0.32 + wallH + 1.25, -0.55);
+    const chimneyCap = new THREE.Mesh(cottageChimneyCapGeo, snowMat);
+    chimneyCap.position.set(1.05, 0.32 + wallH + 1.85, -0.55);
+    cottage.add(gable, roofSlopeL, roofSlopeR, snowSlopeL, snowSlopeR, chimney, chimneyCap);
 
-      // Arched-style wooden door + festive pine wreath with red bow
-      const doorFrame = new THREE.Mesh(track(new THREE.BoxGeometry(0.96, 1.54, 0.14)), darkTimberMat);
-      doorFrame.position.set(0, 1.02, 1.29);
-      const door = new THREE.Mesh(track(new THREE.BoxGeometry(0.78, 1.42, 0.16)), timberMat);
-      door.position.set(0, 0.98, 1.3);
-      const wreath = new THREE.Mesh(cottageWreathGeo, realPineMat);
-      wreath.position.set(0, 1.28, 1.41);
-      const bow = new THREE.Mesh(cottageBowGeo, redSuitMat);
-      bow.position.set(0, 1.5, 1.44);
-      cottage.add(doorFrame, door, wreath, bow);
+    // Candy-cane striped shopfront awning
+    const awning = new THREE.Mesh(awningStripeGeo, candyStripeMat);
+    awning.position.set(0, 2.08, 1.56);
+    awning.rotation.x = 0.32;
+    cottage.add(awning);
 
-      // Warm glowing shopfront windows + dark-oak cross mullions + upper gable window
-      [-1.18, 1.18].forEach((wx) => {
-        const wFrame = new THREE.Mesh(track(new THREE.BoxGeometry(0.84, 0.92, 0.1)), darkTimberMat);
-        wFrame.position.set(wx, 1.28, 1.28);
-        const wGlow = new THREE.Mesh(track(new THREE.BoxGeometry(0.7, 0.78, 0.12)), warmWindowMat);
-        wGlow.position.set(wx, 1.28, 1.29);
-        const wMullionV = new THREE.Mesh(track(new THREE.BoxGeometry(0.05, 0.8, 0.14)), darkTimberMat);
-        wMullionV.position.set(wx, 1.28, 1.3);
-        const wMullionH = new THREE.Mesh(track(new THREE.BoxGeometry(0.72, 0.05, 0.14)), darkTimberMat);
-        wMullionH.position.set(wx, 1.28, 1.3);
-        const boxSill = new THREE.Mesh(track(new THREE.BoxGeometry(0.88, 0.12, 0.22)), snowMat);
-        boxSill.position.set(wx, 0.82, 1.35);
-        cottage.add(wFrame, wGlow, wMullionV, wMullionH, boxSill);
-      });
-      const gableWin = new THREE.Mesh(track(new THREE.CircleGeometry(0.32, 14)), warmWindowMat);
-      gableWin.position.set(0, 0.32 + wallH + 0.56, 1.42);
-      const gableGarland = new THREE.Mesh(track(new THREE.TorusGeometry(0.38, 0.06, 6, 14)), realPineMat);
-      gableGarland.position.set(0, 0.32 + wallH + 0.56, 1.43);
-      cottage.add(gableWin, gableGarland);
+    // Arched-style wooden door + festive pine wreath with red bow
+    const doorFrame = new THREE.Mesh(track(new THREE.BoxGeometry(0.96, 1.54, 0.14)), darkTimberMat);
+    doorFrame.position.set(0, 1.02, 1.29);
+    const door = new THREE.Mesh(track(new THREE.BoxGeometry(0.78, 1.42, 0.16)), timberMat);
+    door.position.set(0, 0.98, 1.3);
+    const wreath = new THREE.Mesh(cottageWreathGeo, realPineMat);
+    wreath.position.set(0, 1.28, 1.41);
+    const bow = new THREE.Mesh(cottageBowGeo, redSuitMat);
+    bow.position.set(0, 1.5, 1.44);
+    cottage.add(doorFrame, door, wreath, bow);
 
-      // Twinkling / Blinking Christmas String Lights along Eaves & Gable Peak
-      for (let b = -3; b <= 3; b++) {
-        const bx = b * 0.56;
-        const by = 0.32 + wallH + 1.48 - Math.abs(b) * 0.42;
-        addBlinkBulb(cottage, bx, by, 1.48, h + b + 4, 0.92);
-      }
+    // Warm glowing shopfront windows + dark-oak cross mullions + upper gable window
+    [-1.18, 1.18].forEach((wx) => {
+      const wFrame = new THREE.Mesh(track(new THREE.BoxGeometry(0.84, 0.92, 0.1)), darkTimberMat);
+      wFrame.position.set(wx, 1.28, 1.28);
+      const wGlow = new THREE.Mesh(track(new THREE.BoxGeometry(0.7, 0.78, 0.12)), warmWindowMat);
+      wGlow.position.set(wx, 1.28, 1.29);
+      const wMullionV = new THREE.Mesh(track(new THREE.BoxGeometry(0.05, 0.8, 0.14)), darkTimberMat);
+      wMullionV.position.set(wx, 1.28, 1.3);
+      const wMullionH = new THREE.Mesh(track(new THREE.BoxGeometry(0.72, 0.05, 0.14)), darkTimberMat);
+      wMullionH.position.set(wx, 1.28, 1.3);
+      const boxSill = new THREE.Mesh(track(new THREE.BoxGeometry(0.88, 0.12, 0.22)), snowMat);
+      boxSill.position.set(wx, 0.82, 1.35);
+      cottage.add(wFrame, wGlow, wMullionV, wMullionH, boxSill);
+    });
+    const gableWin = new THREE.Mesh(track(new THREE.CircleGeometry(0.32, 14)), warmWindowMat);
+    gableWin.position.set(0, 0.32 + wallH + 0.56, 1.42);
+    const gableGarland = new THREE.Mesh(track(new THREE.TorusGeometry(0.38, 0.06, 6, 14)), realPineMat);
+    gableGarland.position.set(0, 0.32 + wallH + 0.56, 1.43);
+    cottage.add(gableWin, gableGarland);
 
-      // Porch Giant Candy Canes, Warm Lanterns & Stacked Christmas Gifts
-      const caneL = new THREE.Mesh(candyCaneGeo, candyStripeMat);
-      caneL.position.set(-1.68, 0.04, 1.56);
-      caneL.rotation.y = 0.25;
-      const caneR = new THREE.Mesh(candyCaneGeo, candyStripeMat);
-      caneR.position.set(1.68, 0.04, 1.56);
-      caneR.rotation.y = Math.PI - 0.25;
-      const lantern = new THREE.Mesh(cottageLanternGeo, warmWindowMat);
-      lantern.position.set(-0.56, 1.92, 1.48);
-      const gift = new THREE.Mesh(giftBoxSmallGeo, h % 2 === 0 ? redSuitMat : emeraldMat);
-      gift.position.set(0.68, 0.22, 1.52);
-      gift.rotation.y = 0.35;
-      const giftRib = new THREE.Mesh(giftRibGeo, goldMat);
-      giftRib.position.set(0.68, 0.22, 1.52);
-      giftRib.rotation.y = 0.35;
-      cottage.add(caneL, caneR, lantern, gift, giftRib);
-
-      // Register cottage as an interactive Christmas Greeting House in Pháo Hoa too
-      const fwHouseId = `fw-cottage-${side < 0 ? 'l' : 'r'}-${h}`;
-      const fwWishMeta = FIREWORKS_COTTAGE_WISHES[(h + (side > 0 ? 2 : 0)) % FIREWORKS_COTTAGE_WISHES.length];
-      cottage.userData.houseId = fwHouseId;
-      const fwBeaconMat = track(
-        new THREE.MeshStandardMaterial({
-          color: 0xffe066,
-          emissive: 0xffb703,
-          emissiveIntensity: 2.1,
-          roughness: 0.25,
-        }),
-      );
-      const fwBeacon = new THREE.Mesh(track(new THREE.OctahedronGeometry(0.22, 0)), fwBeaconMat);
-      const fwBaseBeaconY = 0.32 + wallH + 2.15;
-      fwBeacon.position.set(0, fwBaseBeaconY, 0);
-      cottage.add(fwBeacon);
-
-      const porchWorldX = hx + (side < 0 ? 2.4 : -2.4);
-      const camWorldX = hx + (side < 0 ? 5.6 : -5.6);
-      interactiveHouses.push({
-        info: {
-          id: fwHouseId,
-          name: `${fwWishMeta.name} #${h + 1}`,
-          subtitle: fwWishMeta.subtitle,
-          sceneTheme: 'fireworks',
-          wishes: fwWishMeta.wishes,
-          porchX: porchWorldX,
-          porchY: 1.0,
-          porchZ: hz,
-          camX: camWorldX,
-          camY: 2.6,
-          camZ: hz,
-        },
-        group: cottage,
-        beacon: fwBeacon,
-        beaconMat: fwBeaconMat,
-        baseBeaconY: fwBaseBeaconY,
-      });
-
-      fireworksGroup.add(cottage);
+    // Twinkling / Blinking Christmas String Lights along Eaves & Gable Peak
+    for (let b = -3; b <= 3; b++) {
+      const bx = b * 0.56;
+      const by = 0.32 + wallH + 1.48 - Math.abs(b) * 0.42;
+      addBlinkBulb(cottage, bx, by, 1.48, h + b + 4, 0.92);
     }
-  }
 
-  // C2. TWO ILLUMINATED CHRISTMAS STAR & GARLAND BOULEVARD ARCHES + NUTCRACKERS + SNOWMEN + PERIMETER PINES
-  const archSpan = 9.4;
-  [3.4, 12.2].forEach((az, aIdx) => {
+    // Porch Giant Candy Canes, Warm Lanterns & Stacked Christmas Gifts
+    const caneL = new THREE.Mesh(candyCaneGeo, candyStripeMat);
+    caneL.position.set(-1.68, 0.04, 1.56);
+    caneL.rotation.y = 0.25;
+    const caneR = new THREE.Mesh(candyCaneGeo, candyStripeMat);
+    caneR.position.set(1.68, 0.04, 1.56);
+    caneR.rotation.y = Math.PI - 0.25;
+    const lantern = new THREE.Mesh(cottageLanternGeo, warmWindowMat);
+    lantern.position.set(-0.56, 1.92, 1.48);
+    const gift = new THREE.Mesh(giftBoxSmallGeo, h % 2 === 0 ? redSuitMat : emeraldMat);
+    gift.position.set(0.68, 0.22, 1.52);
+    gift.rotation.y = 0.35;
+    const giftRib = new THREE.Mesh(giftRibGeo, goldMat);
+    giftRib.position.set(0.68, 0.22, 1.52);
+    giftRib.rotation.y = 0.35;
+    cottage.add(caneL, caneR, lantern, gift, giftRib);
+
+    // Register cottage as an interactive Christmas Greeting House in Pháo Hoa too
+    const fwHouseId = `fw-cottage-${h}`;
+    const fwWishMeta = FIREWORKS_COTTAGE_WISHES[h % FIREWORKS_COTTAGE_WISHES.length];
+    cottage.userData.houseId = fwHouseId;
+    const fwBeaconMat = track(
+      new THREE.MeshStandardMaterial({
+        color: 0xffe066,
+        emissive: 0xffb703,
+        emissiveIntensity: 2.3,
+        roughness: 0.25,
+      }),
+    );
+    const fwBeacon = new THREE.Mesh(track(new THREE.OctahedronGeometry(0.28, 0)), fwBeaconMat);
+    const fwBaseBeaconY = 0.32 + wallH + 2.25;
+    fwBeacon.position.set(0, fwBaseBeaconY, 0);
+    cottage.add(fwBeacon);
+
+    const porchWorldX = hx + cfg.porchDx;
+    const porchWorldZ = hz + cfg.porchDz;
+    const camWorldX = hx + cfg.porchDx * 2.45;
+    const camWorldZ = hz + cfg.porchDz * 2.45;
+    interactiveHouses.push({
+      info: {
+        id: fwHouseId,
+        name: `${fwWishMeta.name} #${Math.floor(h / 4) + 1}`,
+        subtitle: fwWishMeta.subtitle,
+        sceneTheme: 'fireworks',
+        wishes: fwWishMeta.wishes,
+        porchX: porchWorldX,
+        porchY: 1.0,
+        porchZ: porchWorldZ,
+        camX: camWorldX,
+        camY: 2.85,
+        camZ: camWorldZ,
+      },
+      group: cottage,
+      beacon: fwBeacon,
+      beaconMat: fwBeaconMat,
+      baseBeaconY: fwBaseBeaconY,
+    });
+
+    fireworksGroup.add(cottage);
+  });
+
+  // C2. TWO GRAND, WIDE ILLUMINATED CHRISTMAS ARCHES + NUTCRACKERS + SNOWMEN + PERIMETER PINES
+  const archSpan = 15.2;
+  [6.8, 17.5].forEach((az, aIdx) => {
     const archGroup = new THREE.Group();
     archGroup.position.set(0, 0, az);
 
     [-archSpan / 2, archSpan / 2].forEach((px) => {
-      const base = new THREE.Mesh(track(new THREE.BoxGeometry(0.46, 0.48, 0.46)), stoneMat);
-      base.position.set(px, 0.24, 0);
-      const pillar = new THREE.Mesh(track(new THREE.CylinderGeometry(0.14, 0.16, 3.6, 12)), candyStripeMat);
-      pillar.position.set(px, 2.28, 0);
+      const base = new THREE.Mesh(track(new THREE.BoxGeometry(0.52, 0.5, 0.52)), stoneMat);
+      base.position.set(px, 0.25, 0);
+      const pillar = new THREE.Mesh(track(new THREE.CylinderGeometry(0.16, 0.18, 4.9, 12)), candyStripeMat);
+      pillar.position.set(px, 2.9, 0);
       archGroup.add(base, pillar);
     });
 
     const garlandArch = new THREE.Mesh(
-      track(new THREE.TorusGeometry(archSpan / 2, 0.22, 10, 32, Math.PI)),
+      track(new THREE.TorusGeometry(archSpan / 2, 0.24, 10, 36, Math.PI)),
       realPineMat,
     );
-    garlandArch.position.y = 4.05;
-    garlandArch.scale.y = 0.44;
+    garlandArch.position.y = 5.35;
+    garlandArch.scale.y = 0.42;
     archGroup.add(garlandArch);
 
-    for (let k = 1; k < 10; k++) {
-      const t = (k / 10) * Math.PI;
+    for (let k = 1; k < 12; k++) {
+      const t = (k / 12) * Math.PI;
       const gx = -Math.cos(t) * (archSpan / 2);
-      const gy = 4.05 + Math.sin(t) * (archSpan / 2) * 0.44;
-      addBlinkBulb(archGroup, gx, gy - 0.16, 0.18, k + aIdx * 2, 1.15);
+      const gy = 5.35 + Math.sin(t) * (archSpan / 2) * 0.42;
+      addBlinkBulb(archGroup, gx, gy - 0.18, 0.2, k + aIdx * 2, 1.2);
       if (k % 2 === 0) {
         const bauble = new THREE.Mesh(
-          track(new THREE.SphereGeometry(0.13, 10, 10)),
+          track(new THREE.SphereGeometry(0.15, 10, 10)),
           k % 4 === 0 ? goldMat : redSuitMat,
         );
-        bauble.position.set(gx, gy - 0.28, 0);
+        bauble.position.set(gx, gy - 0.32, 0);
         archGroup.add(bauble);
       }
     }
 
-    const crownStar = new THREE.Mesh(track(new THREE.OctahedronGeometry(0.38, 0)), neonGoldMat);
-    crownStar.position.set(0, 4.05 + (archSpan / 2) * 0.44 + 0.35, 0);
+    const crownStar = new THREE.Mesh(track(new THREE.OctahedronGeometry(0.44, 0)), neonGoldMat);
+    crownStar.position.set(0, 5.35 + (archSpan / 2) * 0.42 + 0.4, 0);
     archGroup.add(crownStar);
 
     fireworksGroup.add(archGroup);
   });
 
-  // 4 Wooden Toy-Soldier Nutcrackers & 4 Jolly Scarfed Snowmen along the Promenade
+  // 4 Wooden Toy-Soldier Nutcrackers & 4 Jolly Scarfed Snowmen framing the Wide Promenade
   const nutBootGeo = track(new THREE.CylinderGeometry(0.11, 0.13, 0.42, 10));
   const nutCoatGeo = track(new THREE.CylinderGeometry(0.18, 0.2, 0.56, 12));
   const nutHeadGeo = track(new THREE.SphereGeometry(0.16, 12, 12));
   const nutHatGeo = track(new THREE.CylinderGeometry(0.18, 0.15, 0.38, 12));
 
   [
-    [-5.05, 6.2],
-    [5.05, 6.2],
-    [-5.05, 15.2],
-    [5.05, 15.2],
+    [-7.1, 8.8],
+    [7.1, 8.8],
+    [-7.1, 16.5],
+    [7.1, 16.5],
   ].forEach(([nx, nz]) => {
     const nut = new THREE.Group();
     nut.position.set(nx, 0.14, nz);
@@ -1314,10 +1317,10 @@ export function createChristmasCharacters(
   const smMidGeo = track(new THREE.SphereGeometry(0.28, 14, 12));
   const smHeadGeo = track(new THREE.SphereGeometry(0.2, 12, 12));
   [
-    [-5.1, 10.6],
-    [5.1, 10.6],
-    [-4.9, 2.2],
-    [4.9, 2.2],
+    [-7.4, 12.6],
+    [7.4, 12.6],
+    [-7.4, 4.2],
+    [7.4, 4.2],
   ].forEach(([sx, sz], si) => {
     const sm = new THREE.Group();
     sm.position.set(sx, 0.1, sz);
@@ -1345,15 +1348,15 @@ export function createChristmasCharacters(
     fireworksGroup.add(sm);
   });
 
-  // Cozy Perimeter Snow-Dusted Christmas Pines behind the Cottages & Market Flanks (no empty voids)
+  // Cozy Perimeter Snow-Dusted Christmas Pines framing the Outer Park Flanks
   const bgPineConeA = track(new THREE.ConeGeometry(1.1, 2.1, 10));
   const bgPineConeB = track(new THREE.ConeGeometry(0.85, 1.85, 10));
   const bgPineSnow = track(new THREE.ConeGeometry(0.55, 0.85, 10));
   for (let side = -1; side <= 1; side += 2) {
-    for (let t = 0; t < 7; t++) {
+    for (let t = 0; t < 8; t++) {
       const pine = new THREE.Group();
-      pine.position.set(side * (13.4 + (t % 2) * 2.2), 0, -2.5 + t * 3.8);
-      const s = 0.88 + (t % 3) * 0.22;
+      pine.position.set(side * (23.2 + (t % 2) * 2.4), 0, -14.0 + t * 5.2);
+      const s = 0.95 + (t % 3) * 0.24;
       pine.scale.setScalar(s);
       const trunk = new THREE.Mesh(track(new THREE.CylinderGeometry(0.16, 0.22, 0.9, 8)), timberMat);
       trunk.position.y = 0.45;
@@ -1369,7 +1372,7 @@ export function createChristmasCharacters(
     }
   }
 
-  // 10 Potted Real Pine Trees Wrapped in Gold Mesh Ribbon + Garland Bollards along Both Curbs (Image 2)
+  // 8 Spaced Potted Real Pine Trees + Garland Bollards along Wide Avenue Curbs
   const potGeo = track(new THREE.CylinderGeometry(0.34, 0.24, 0.44, 14));
   const bollardGeo = track(new THREE.CylinderGeometry(0.11, 0.14, 0.68, 10));
   const pottedTierA = track(new THREE.ConeGeometry(0.56, 0.85, 12));
@@ -1388,9 +1391,9 @@ export function createChristmasCharacters(
   const pottedRibbonGeo = track(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ribbonPts), 48, 0.045, 6, false));
 
   for (let side = -1; side <= 1; side += 2) {
-    for (let p = 0; p < 5; p++) {
-      const pz = 4.0 + p * 3.2;
-      const px = side * 4.35;
+    for (let p = 0; p < 4; p++) {
+      const pz = 5.4 + p * 4.4;
+      const px = side * 8.15;
 
       const potted = new THREE.Group();
       potted.position.set(px, 0.04, pz);
@@ -1424,7 +1427,7 @@ export function createChristmasCharacters(
       fireworksGroup.add(potted);
 
       const bollard = new THREE.Group();
-      bollard.position.set(side * 3.55, 0.03, pz + 1.35);
+      bollard.position.set(side * 6.5, 0.03, pz + 2.0);
       const bBody = new THREE.Mesh(bollardGeo, bollardGreenMat);
       bBody.position.y = 0.34;
       const bWrap = new THREE.Mesh(track(new THREE.TorusGeometry(0.13, 0.042, 6, 12)), realPineMat);
@@ -1435,18 +1438,18 @@ export function createChristmasCharacters(
     }
   }
 
-  // D. LIVELY COZY MARKET CROWD (88 Instanced Visitors Mingling in Market & Boulevard - Image 1)
+  // D. LIVELY COZY MARKET CROWD (46 Nicely Spaced Visitors Across the Wide Plaza & Avenue)
   const crowdCoords: Array<[number, number]> = [];
-  for (let i = 0; i < 64; i++) {
-    const ring = 3.2 + (i % 6) * 1.45;
+  for (let i = 0; i < 32; i++) {
+    const ring = 5.4 + (i % 5) * 1.4;
     const ang = i * 2.3999 + (i % 3) * 0.14;
     const cx = Math.cos(ang) * ring;
-    const cz = Math.sin(ang) * ring - 1.8;
-    if (Math.hypot(cx, cz) > 2.8) crowdCoords.push([cx, cz]);
+    const cz = Math.sin(ang) * ring - 1.2;
+    if (Math.hypot(cx, cz) > 4.6) crowdCoords.push([cx, cz]);
   }
-  for (let i = 0; i < 24; i++) {
-    const cx = ((i % 5) - 2) * 1.15 + Math.sin(i * 1.9) * 0.35;
-    const cz = 3.8 + i * 0.62;
+  for (let i = 0; i < 14; i++) {
+    const cx = ((i % 4) - 1.5) * 2.6 + Math.sin(i * 1.9) * 0.45;
+    const cz = 5.5 + i * 1.05;
     crowdCoords.push([cx, cz]);
   }
 
@@ -1482,18 +1485,18 @@ export function createChristmasCharacters(
   crowdHeads.computeBoundingSphere();
   fireworksGroup.add(crowdBodies, crowdHeads);
 
-  // Overhead Cozy Warm String-Light Canopies Across Market & Avenue
+  // Overhead Cozy Warm String-Light Canopies Across Wide Market & Avenue
   const festoonAnchors: THREE.Vector3[] = [
-    new THREE.Vector3(-5.4, 2.25, -2.0),
-    new THREE.Vector3(5.4, 2.25, -2.2),
-    new THREE.Vector3(-6.2, 2.35, -5.4),
-    new THREE.Vector3(6.4, 2.35, -5.6),
-    new THREE.Vector3(-5.8, 3.6, 4.6),
-    new THREE.Vector3(5.8, 3.6, 4.6),
-    new THREE.Vector3(-2.4, 5.2, -8.5),
+    new THREE.Vector3(-8.6, 2.35, -6.8),
+    new THREE.Vector3(8.6, 2.35, -6.8),
+    new THREE.Vector3(-10.5, 2.8, -0.6),
+    new THREE.Vector3(10.5, 2.8, -0.6),
+    new THREE.Vector3(-7.6, 4.9, 6.8),
+    new THREE.Vector3(7.6, 4.9, 6.8),
+    new THREE.Vector3(0, 6.0, -16.5),
   ];
   festoonAnchors.forEach((anc, idx) => {
-    const start = new THREE.Vector3(0, 4.85, 0);
+    const start = new THREE.Vector3(0, 6.65, 0);
     const mid = start.clone().lerp(anc, 0.5);
     mid.y -= 0.72;
     const curve = new THREE.QuadraticBezierCurve3(start, mid, anc);
@@ -1509,11 +1512,11 @@ export function createChristmasCharacters(
 
   // Distant Snow-Dusted Christmas Village Horizon Silhouettes & Alpine Pines
   const skylineSpecs: [number, number, number, number][] = [
-    [-16.5, -21.5, 1.9, 3.6],
-    [-8.5, -22.5, 2.1, 4.2],
-    [0.5, -23.0, 2.0, 3.9],
-    [9.8, -22.0, 2.1, 4.3],
-    [16.8, -21.0, 1.9, 3.7],
+    [-22.5, -29.5, 2.1, 3.8],
+    [-11.5, -30.5, 2.2, 4.3],
+    [0.5, -31.0, 2.1, 4.0],
+    [11.8, -30.0, 2.2, 4.4],
+    [22.8, -29.0, 2.0, 3.8],
   ];
   skylineSpecs.forEach(([sx, sz, w, h], idx) => {
     const chalet = new THREE.Mesh(track(new THREE.BoxGeometry(w, h, 1.4)), glassTowerMat);
@@ -1544,15 +1547,15 @@ export function createChristmasCharacters(
   const fwSprite = track(new THREE.CanvasTexture(fwCanvas));
   fwSprite.colorSpace = THREE.SRGBColorSpace;
 
-  // 6 Lush Staggered Fireworks Bursting Above the Expanded Skyline
+  // 6 Lush Staggered Fireworks Bursting High Above the Wide Skyline
   const fireworkBursts: FireworkBurst[] = [];
   const fwSpecs: Array<{ pos: [number, number, number]; c1: number; c2: number; phase: number; period: number }> = [
-    { pos: [-7.2, 10.6, -18.5], c1: 0xffd166, c2: 0xff4d6d, phase: 0.0, period: 3.1 },
-    { pos: [6.4, 11.4, -19.0], c1: 0x00e5ff, c2: 0xffe066, phase: 0.55, period: 3.4 },
-    { pos: [-1.2, 12.6, -20.2], c1: 0xff2e93, c2: 0xfff3b0, phase: 1.15, period: 3.7 },
-    { pos: [11.2, 10.2, -17.5], c1: 0x22ff66, c2: 0xffd166, phase: 1.8, period: 3.3 },
-    { pos: [-11.8, 10.4, -17.8], c1: 0xff9f1c, c2: 0xff4d6d, phase: 2.35, period: 3.2 },
-    { pos: [2.4, 11.0, -18.5], c1: 0xffe066, c2: 0x38bdf8, phase: 2.8, period: 3.5 },
+    { pos: [-10.5, 13.8, -24.5], c1: 0xffd166, c2: 0xff4d6d, phase: 0.0, period: 3.1 },
+    { pos: [9.8, 14.4, -25.0], c1: 0x00e5ff, c2: 0xffe066, phase: 0.55, period: 3.4 },
+    { pos: [-1.2, 15.8, -26.2], c1: 0xff2e93, c2: 0xfff3b0, phase: 1.15, period: 3.7 },
+    { pos: [16.5, 12.8, -23.5], c1: 0x22ff66, c2: 0xffd166, phase: 1.8, period: 3.3 },
+    { pos: [-16.8, 13.0, -23.8], c1: 0xff9f1c, c2: 0xff4d6d, phase: 2.35, period: 3.2 },
+    { pos: [3.6, 13.6, -24.5], c1: 0xffe066, c2: 0x38bdf8, phase: 2.8, period: 3.5 },
   ];
 
   fwSpecs.forEach((spec) => {
@@ -1571,7 +1574,7 @@ export function createChristmasCharacters(
       dirs[i * 3] = dx;
       dirs[i * 3 + 1] = y;
       dirs[i * 3 + 2] = dz;
-      speeds[i] = 2.5 + (i % 7) * 0.42;
+      speeds[i] = 2.8 + (i % 7) * 0.45;
     }
 
     const geo = track(new THREE.BufferGeometry());
@@ -1582,7 +1585,7 @@ export function createChristmasCharacters(
 
     const mat = track(
       new THREE.PointsMaterial({
-        size: 0.46,
+        size: 0.5,
         map: fwSprite,
         vertexColors: true,
         transparent: true,
@@ -1612,20 +1615,20 @@ export function createChristmasCharacters(
   });
 
   // Warm Cozy Golden Tungsten Lights + Fairground Glow Illuminating Market, Houses & Plaza
-  const fireworksGlow = new THREE.PointLight(0xffcf75, 3.6, 30, 1.0);
-  fireworksGlow.position.set(0, 9.2, -14.0);
-  const warmMarketLightL = new THREE.PointLight(0xffae4d, 3.4, 22, 1.05);
-  warmMarketLightL.position.set(-6.5, 4.2, -2.5);
-  const warmMarketLightR = new THREE.PointLight(0xffb454, 3.4, 22, 1.05);
-  warmMarketLightR.position.set(6.5, 4.2, -2.5);
-  const cozyStreetLight = new THREE.PointLight(0xffb85c, 3.2, 24, 1.05);
-  cozyStreetLight.position.set(0, 4.6, 8.2);
-  const farStreetLight = new THREE.PointLight(0xffa94d, 3.0, 24, 1.05);
-  farStreetLight.position.set(0, 4.6, 16.4);
+  const fireworksGlow = new THREE.PointLight(0xffcf75, 3.6, 36, 1.0);
+  fireworksGlow.position.set(0, 10.2, -18.0);
+  const warmMarketLightL = new THREE.PointLight(0xffae4d, 3.4, 28, 1.05);
+  warmMarketLightL.position.set(-12.5, 4.6, -2.5);
+  const warmMarketLightR = new THREE.PointLight(0xffb454, 3.4, 28, 1.05);
+  warmMarketLightR.position.set(12.5, 4.6, -2.5);
+  const cozyStreetLight = new THREE.PointLight(0xffb85c, 3.2, 26, 1.05);
+  cozyStreetLight.position.set(0, 5.2, 9.2);
+  const farStreetLight = new THREE.PointLight(0xffa94d, 3.0, 26, 1.05);
+  farStreetLight.position.set(0, 5.2, 18.4);
   fireworksGroup.add(fireworksGlow, warmMarketLightL, warmMarketLightR, cozyStreetLight, farStreetLight);
 
-  const fwBunny = buildFawn(-2.9, -0.35, 0.85);
-  const fwPenguin = buildPenguin(1.42, 2.38, -0.3, true);
+  const fwBunny = buildFawn(-4.15, -0.55, 0.85);
+  const fwPenguin = buildPenguin(2.15, 3.45, -0.3, true);
   fireworksGroup.add(fwBunny.fawnGroup, fwPenguin.group);
 
   function setSceneTheme(theme: SceneThemeId): void {
@@ -1644,17 +1647,17 @@ export function createChristmasCharacters(
   function update(deltaSec: number, elapsedSec: number, animateMotion: boolean): void {
     if (!animateMotion) return;
 
-    // Shared flying Santa sleigh gliding behind the tree
+    // Shared flying Santa sleigh gliding high above and behind the grand 7.5m tree
     const sweepProgress = (elapsedSec * 0.085) % 1;
-    const sx = -14 + sweepProgress * 28;
-    const sy = 5.4 + Math.sin(sweepProgress * Math.PI) * 1.9 + Math.sin(elapsedSec * 2.1) * 0.18;
-    const sz = -9.6 - Math.sin(sweepProgress * Math.PI) * 2.4;
+    const sx = -18 + sweepProgress * 36;
+    const sy = 7.4 + Math.sin(sweepProgress * Math.PI) * 2.1 + Math.sin(elapsedSec * 2.1) * 0.18;
+    const sz = -12.8 - Math.sin(sweepProgress * Math.PI) * 2.8;
     sleighRig.position.set(sx, sy, sz);
 
     const nextP = sweepProgress + 0.015;
-    const nx = -14 + nextP * 28;
-    const ny = 5.4 + Math.sin(nextP * Math.PI) * 1.9 + Math.sin((elapsedSec + 0.15) * 2.1) * 0.18;
-    const nz = -9.6 - Math.sin(nextP * Math.PI) * 2.4;
+    const nx = -18 + nextP * 36;
+    const ny = 7.4 + Math.sin(nextP * Math.PI) * 2.1 + Math.sin((elapsedSec + 0.15) * 2.1) * 0.18;
+    const nz = -12.8 - Math.sin(nextP * Math.PI) * 2.8;
     sleighRig.lookAt(nx, ny, nz);
     sleighRig.rotateZ(-0.12);
 
@@ -1752,9 +1755,9 @@ export function createChristmasCharacters(
         marketCarousels[mc].rotation.y = elapsedSec * (mc === 0 ? 0.72 : -0.82);
       }
 
-      // Gliding Christmas Streetcars along the rear boulevard
-      tramA.position.x = -19 + ((elapsedSec * 2.2) % 38);
-      tramB.position.x = 19 - ((elapsedSec * 2.6 + 11) % 38);
+      // Gliding Christmas Streetcars along the wide rear boulevard
+      tramA.position.x = -26 + ((elapsedSec * 2.4) % 52);
+      tramB.position.x = 26 - ((elapsedSec * 2.8 + 14) % 52);
 
       // Blink-Blink chasing carnival bulbs!
       for (let b = 0; b < blinkNodes.length; b++) {
