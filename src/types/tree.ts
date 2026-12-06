@@ -1,5 +1,5 @@
 export type LightMode = 'warm' | 'festive' | 'twinkle' | 'blink';
-export type CarolId = 'jingle' | 'jingleGiggle' | 'wish' | 'silent';
+export type CarolId = 'christmasLot' | 'jingle' | 'wish' | 'silent';
 export type CameraPreset = 'overview' | 'topper' | 'gifts' | 'park';
 export type SceneThemeId = 'village' | 'northpole' | 'fireworks';
 export type AutoRotateMode = 'off' | 'slow' | 'medium' | 'fast';
@@ -118,9 +118,15 @@ export const LIGHT_MODES: { id: LightMode; label: string }[] = [
   { id: 'blink', label: 'Blink Blink' },
 ];
 
-export const CAROLS: { id: CarolId; label: string }[] = [
-  { id: 'jingle', label: 'Jingle Bells' },
-  { id: 'jingleGiggle', label: 'Jingle and Giggle' },
-  { id: 'wish', label: 'We Wish You' },
-  { id: 'silent', label: 'Silent Night' },
+export const CAROLS: { id: CarolId; label: string; shortLabel: string; audioSrc?: string }[] = [
+  {
+    id: 'christmasLot',
+    label: "It's Beginning To Look A Lot Like Christmas",
+    shortLabel: 'Look A Lot Like Christmas',
+    audioSrc:
+      '/assets/aistudio/Perry_Como_With_The_Fontane_Sisters_-_It_s_Beginning_To_Look_A_Lot_Like_Christmas__mp3.pm__b86d73b8.mp3',
+  },
+  { id: 'jingle', label: 'Jingle Bells', shortLabel: 'Jingle Bells' },
+  { id: 'wish', label: 'We Wish You', shortLabel: 'We Wish You' },
+  { id: 'silent', label: 'Silent Night', shortLabel: 'Silent Night' },
 ];

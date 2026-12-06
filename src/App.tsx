@@ -138,7 +138,7 @@ export default function App() {
   const [rotateDirection, setRotateDirection] = useState<AutoRotateDirection>('cw');
   const [rotateMenuOpen, setRotateMenuOpen] = useState<boolean>(false);
   const [musicOn, setMusicOn] = useState<boolean>(false);
-  const [carolId, setCarolId] = useState<CarolId>('jingle');
+  const [carolId, setCarolId] = useState<CarolId>('christmasLot');
   const [musicMenuOpen, setMusicMenuOpen] = useState<boolean>(false);
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(false);
 
@@ -829,7 +829,7 @@ export default function App() {
           <div
             role="dialog"
             aria-label="Chọn bài nhạc Giáng sinh"
-            className="mb-2 ml-auto w-64 rounded-2xl bg-[#13203b] border border-[#ffe27a]/40 p-3 shadow-2xl space-y-2"
+            className="mb-2 ml-auto w-80 rounded-2xl bg-[#13203b] border border-[#ffe27a]/40 p-3 shadow-2xl space-y-2"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-[#ffe27a]">Nhạc Giáng sinh</span>
@@ -846,14 +846,14 @@ export default function App() {
                       selectCarol(carol.id);
                       setMusicMenuOpen(false);
                     }}
-                    className={`w-full py-1.5 px-2.5 rounded-xl flex items-center justify-between text-xs font-medium border transition-colors ${
+                    className={`w-full py-1.5 px-2.5 rounded-xl flex items-center justify-between gap-2 text-left text-xs font-medium border transition-colors ${
                       isSelected
                         ? 'bg-[#ffe27a]/20 border-[#ffe27a]/70 text-[#ffe27a]'
                         : 'bg-white/8 border-transparent text-[#cbd5e1] hover:bg-white/15 hover:text-white'
                     }`}
                   >
-                    <span>{carol.label}</span>
-                    {isSelected && musicOn && <span className="text-[10px]">Đang phát</span>}
+                    <span className="truncate">{carol.label}</span>
+                    {isSelected && musicOn && <span className="text-[10px] shrink-0">Đang phát</span>}
                   </button>
                 );
               })}
@@ -985,7 +985,7 @@ export default function App() {
                   : 'bg-white/8 border-transparent text-[#ffe27a] hover:bg-white/15'
               }`}
             >
-              <span>{CAROLS.find((c) => c.id === carolId)?.label}</span>
+              <span>{CAROLS.find((c) => c.id === carolId)?.shortLabel}</span>
               <ChevronUp className={`w-3 h-3 transition-transform ${musicMenuOpen ? 'rotate-180' : ''}`} />
             </button>
 

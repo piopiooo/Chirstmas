@@ -1,3 +1,4 @@
+import { CAROLS } from '../types/tree';
 import type { CarolId } from '../types/tree';
 
 type NoteStep = [string, number, string?]; // [melodyNote, beats, optionalBassNote]
@@ -19,12 +20,11 @@ const NOTE_FREQ: Record<string, number> = {
   E5: 659.25,
   F5: 698.46,
   G5: 783.99,
-  A5: 880.0,
-  B5: 987.77,
-  C6: 1046.5,
 };
 
-const CAROLS_SCORE: Record<CarolId, { tempoSec: number; steps: NoteStep[] }> = {
+type SynthCarolId = Exclude<CarolId, 'christmasLot'>;
+
+const CAROLS_SCORE: Record<SynthCarolId, { tempoSec: number; steps: NoteStep[] }> = {
   jingle: {
     tempoSec: 0.31,
     steps: [
@@ -34,23 +34,6 @@ const CAROLS_SCORE: Record<CarolId, { tempoSec: number; steps: NoteStep[] }> = {
       ['F5', 1, 'F4'], ['F5', 1], ['F5', 1.5, 'A3'], ['F5', 0.5],
       ['F5', 1, 'C4'], ['E5', 1], ['E5', 1], ['E5', 0.5], ['E5', 0.5],
       ['E5', 1, 'G3'], ['D5', 1], ['D5', 1, 'B3'], ['E5', 1], ['D5', 2, 'G3'], ['G5', 2, 'G4'],
-    ],
-  },
-  jingleGiggle: {
-    tempoSec: 0.23,
-    steps: [
-      ['G4', 0.5, 'C4'], ['E5', 0.5], ['D5', 0.5], ['C5', 0.5, 'G3'],
-      ['G5', 0.5, 'C4'], ['E5', 0.5], ['C5', 1, 'E4'],
-      ['A4', 0.5, 'F4'], ['F5', 0.5], ['E5', 0.5], ['D5', 0.5, 'A3'],
-      ['G5', 0.5, 'G3'], ['F5', 0.5], ['D5', 1, 'B3'],
-      ['C5', 0.5, 'C4'], ['D5', 0.5], ['E5', 0.5], ['G5', 0.5, 'E4'],
-      ['A5', 0.5, 'F4'], ['G5', 0.5], ['E5', 1, 'C4'],
-      ['F5', 0.5, 'D4'], ['E5', 0.5], ['D5', 0.5, 'G3'], ['C5', 0.5],
-      ['D5', 1, 'G3'], ['G5', 1, 'G4'],
-      ['E5', 0.5, 'C4'], ['E5', 0.5], ['G5', 0.5, 'E4'], ['E5', 0.5],
-      ['F5', 0.5, 'F4'], ['G5', 0.5], ['A5', 1, 'F4'],
-      ['G5', 0.5, 'C4'], ['E5', 0.5], ['D5', 0.5, 'G3'], ['B4', 0.5],
-      ['C5', 1.5, 'C4'], ['G5', 0.5], ['C6', 2, 'C4'],
     ],
   },
   wish: {
@@ -81,14 +64,17 @@ const CAROLS_SCORE: Record<CarolId, { tempoSec: number; steps: NoteStep[] }> = {
 export class MusicBoxSynth {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
+  private audioEl: HTMLAudioElement | null = null;
+  private activeAudioSrc: string | null = null;
   private playing = false;
-  private carol: CarolId = 'jingle';
+  private carol: CarolId = 'christmasLot';
   private stepIdx = 0;
   private timer: number | null = null;
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
-    const AudioCtor = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    const AudioCtor =
+      window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtor) return null;
     if (!this.ctx) {
       this.ctx = new AudioCtor();
@@ -134,41 +120,81 @@ export class MusicBoxSynth {
     });
   }
 
-  public setCarol(carol: CarolId): void {
-    this.carol = carol;
-    this.stepIdx = 0;
-    if (this.playing) {
-      if (this.timer !== null) {
-        window.clearTimeout(this.timer);
-        this.timer = null;
-      }
-      this.tick();
-    }
-  }
-
-  public start(carol?: CarolId): boolean {
-    if (carol) this.carol = carol;
-    const ctx = this.ensureContext();
-    if (!ctx) return false;
-    this.playing = true;
-    this.stepIdx = 0;
-    if (this.timer !== null) {
-      window.clearTimeout(this.timer);
-    }
-    this.tick();
-    return true;
-  }
-
-  public stop(): void {
-    this.playing = false;
+  private clearTimer(): void {
     if (this.timer !== null) {
       window.clearTimeout(this.timer);
       this.timer = null;
     }
   }
 
+  private stopAudioTrack(): void {
+    if (this.audioEl) {
+      this.audioEl.pause();
+      this.audioEl.currentTime = 0;
+    }
+  }
+
+  private startAudioTrack(src: string): boolean {
+    if (typeof window === 'undefined' || typeof Audio === 'undefined') return false;
+    if (!this.audioEl) {
+      this.audioEl = new Audio();
+      this.audioEl.loop = true;
+      this.audioEl.volume = 0.65;
+    }
+    if (this.activeAudioSrc !== src) {
+      this.audioEl.src = src;
+      this.activeAudioSrc = src;
+    }
+    this.audioEl.currentTime = 0;
+    void this.audioEl.play().catch(() => {
+      // Ignore autoplay promise rejection if browser blocks without gesture
+    });
+    return true;
+  }
+
+  private beginCurrentCarol(): boolean {
+    this.clearTimer();
+    this.stopAudioTrack();
+    const meta = CAROLS.find((c) => c.id === this.carol);
+    if (meta?.audioSrc) {
+      return this.startAudioTrack(meta.audioSrc);
+    }
+    const ctx = this.ensureContext();
+    if (!ctx) return false;
+    this.stepIdx = 0;
+    this.tick();
+    return true;
+  }
+
+  public setCarol(carol: CarolId): void {
+    this.carol = carol;
+    this.stepIdx = 0;
+    if (this.playing) {
+      this.beginCurrentCarol();
+    }
+  }
+
+  public start(carol?: CarolId): boolean {
+    if (carol) this.carol = carol;
+    this.playing = true;
+    const ok = this.beginCurrentCarol();
+    if (!ok) this.playing = false;
+    return ok;
+  }
+
+  public stop(): void {
+    this.playing = false;
+    this.clearTimer();
+    this.stopAudioTrack();
+  }
+
   public dispose(): void {
     this.stop();
+    if (this.audioEl) {
+      this.audioEl.src = '';
+      this.audioEl = null;
+      this.activeAudioSrc = null;
+    }
     if (this.ctx) {
       void this.ctx.close();
       this.ctx = null;
@@ -178,6 +204,7 @@ export class MusicBoxSynth {
 
   private tick(): void {
     if (!this.playing) return;
+    if (this.carol === 'christmasLot') return;
     const score = CAROLS_SCORE[this.carol];
     const [note, beats, bass] = score.steps[this.stepIdx];
     const dur = beats * score.tempoSec;
