@@ -1,6 +1,11 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import {
+  initializeAuth,
+  indexedDBLocalPersistence,
+  browserLocalPersistence,
+  inMemoryPersistence,
+} from 'firebase/auth';
+import { initializeFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyBsDcDLncwuMSho5oLGoenTZc7pZ8WwjlY',
@@ -12,5 +17,17 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+
+// Tự chuyển sang kiểu lưu khác nếu webview (như của Facebook) chặn IndexedDB
+export const auth = initializeAuth(app, {
+  persistence: [
+    indexedDBLocalPersistence,
+    browserLocalPersistence,
+    inMemoryPersistence,
+  ],
+});
+
+// Tự dò long polling khi kết nối streaming bị chặn trong webview
+export const db = initializeFirestore(app, {
+  experimentalAutoDetectLongPolling: true,
+});
