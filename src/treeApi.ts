@@ -54,15 +54,13 @@ export function subscribeTree(
   onError: () => void,
 ): () => void {
   let stopped = false;
-  let unsubTree: () => void = () => {};
-  let unsubWishes: () => void = () => {};
   let uid = '';
   let treeData: TreeDoc | null = null;
   let wishDocs: WishDoc[] | null = null;
 
   const emit = () => {
     if (stopped || !treeData || !wishDocs) return;
-    const isOwner = treeData.ownerUid === uid;
+    const isOwner = !!uid && treeData.ownerUid === uid;
     const wishes: WishOrnament[] = wishDocs.map((w) => ({
       id: w.id,
       x: w.x,
@@ -72,7 +70,7 @@ export function subscribeTree(
       name: w.name,
       msg: w.msg,
       t: w.t,
-      canDelete: isOwner || w.authorUid === uid,
+      canDelete: isOwner || (!!uid && w.authorUid === uid),
     }));
     onTree({
       id: treeId,
@@ -83,32 +81,45 @@ export function subscribeTree(
     } as SharedTreePublic);
   };
 
+  // Cây công khai: đọc ngay, không cần chờ đăng nhập
+  const unsubTree = onSnapshot(
+    doc(db, 'trees', treeId),
+    { includeMetadataChanges: true },
+    (snap) => {
+      if (!snap.exists()) {
+        // Snapshot từ cache có thể rỗng tạm thời: chờ server xác nhận
+        if (snap.metadata.fromCache) return;
+        onError();
+        return;
+      }
+      treeData = snap.data() as TreeDoc;
+      emit();
+    },
+    (err) => {
+      // Lỗi kết nối/quyền: ghi log, không coi là "cây không tồn tại"
+      console.error('subscribeTree(tree) error:', err);
+    },
+  );
+
+  const unsubWishes = onSnapshot(
+    query(collection(db, 'trees', treeId, 'wishes'), orderBy('t')),
+    (snap) => {
+      wishDocs = snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<WishDoc, 'id'>) }));
+      emit();
+    },
+    (err) => {
+      console.error('subscribeTree(wishes) error:', err);
+    },
+  );
+
+  // Lấy uid song song; nếu đăng nhập lỗi thì vẫn xem được cây (chỉ không phải chủ)
   getUid()
     .then((u) => {
       if (stopped) return;
       uid = u;
-      unsubTree = onSnapshot(
-        doc(db, 'trees', treeId),
-        (snap) => {
-          if (!snap.exists()) {
-            onError();
-            return;
-          }
-          treeData = snap.data() as TreeDoc;
-          emit();
-        },
-        () => onError(),
-      );
-      unsubWishes = onSnapshot(
-        query(collection(db, 'trees', treeId, 'wishes'), orderBy('t')),
-        (snap) => {
-          wishDocs = snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<WishDoc, 'id'>) }));
-          emit();
-        },
-        () => onError(),
-      );
+      emit();
     })
-    .catch(() => onError());
+    .catch((err) => console.error('getUid error:', err));
 
   return () => {
     stopped = true;
