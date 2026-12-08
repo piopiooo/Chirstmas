@@ -1,5 +1,5 @@
 export type LightMode = 'warm' | 'festive' | 'twinkle' | 'blink';
-export type CarolId = 'christmasLot' | 'jingle' | 'wish' | 'silent';
+export type CarolId = 'christmasLot' | 'lastChristmas' | 'jingle' | 'wish' | 'silent';
 export type CameraPreset = 'overview' | 'topper' | 'gifts' | 'park';
 export type SceneThemeId = 'village' | 'northpole' | 'fireworks';
 export type AutoRotateMode = 'off' | 'slow' | 'medium' | 'fast';
@@ -125,6 +125,12 @@ export const CAROLS: { id: CarolId; label: string; shortLabel: string; audioSrc?
     shortLabel: 'Look A Lot Like Christmas',
     audioSrc:
       '/assets/aistudio/Perry_Como_With_The_Fontane_Sisters_-_It_s_Beginning_To_Look_A_Lot_Like_Christmas__mp3.pm__b86d73b8.mp3',
+  },
+  {
+    id: 'lastChristmas',
+    label: 'Last Christmas - Wham!',
+    shortLabel: 'Last Christmas',
+    audioSrc: '/assets/aistudio/Whan_-_Last_Christmas__mp3.pm__f976dd7b.mp3',
   },
   { id: 'jingle', label: 'Jingle Bells', shortLabel: 'Jingle Bells' },
   { id: 'wish', label: 'We Wish You', shortLabel: 'We Wish You' },

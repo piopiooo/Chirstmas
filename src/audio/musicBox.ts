@@ -22,7 +22,7 @@ const NOTE_FREQ: Record<string, number> = {
   G5: 783.99,
 };
 
-type SynthCarolId = Exclude<CarolId, 'christmasLot'>;
+type SynthCarolId = 'jingle' | 'wish' | 'silent';
 
 const CAROLS_SCORE: Record<SynthCarolId, { tempoSec: number; steps: NoteStep[] }> = {
   jingle: {
@@ -204,7 +204,7 @@ export class MusicBoxSynth {
 
   private tick(): void {
     if (!this.playing) return;
-    if (this.carol === 'christmasLot') return;
+    if (this.carol !== 'jingle' && this.carol !== 'wish' && this.carol !== 'silent') return;
     const score = CAROLS_SCORE[this.carol];
     const [note, beats, bass] = score.steps[this.stepIdx];
     const dur = beats * score.tempoSec;
